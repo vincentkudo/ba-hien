@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/graduation",
+      "destination": "/tot-nghiep/index.html"
+    },
+    {
+      "source": "/graduation/",
+      "destination": "/tot-nghiep/index.html"
+    }
+  ]
+}
