@@ -1,2 +1,60 @@
 <!doctype html>
-<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đặng Bá Hiền</title><style>body{margin:0;min-height:100svh;display:grid;place-items:center;background:#e8eff3;color:#173248;font:17px/1.55 system-ui,sans-serif}main{width:min(85%,36rem);border-top:2px solid #a58654;padding:2rem 0}h1{font-size:clamp(2.4rem,8vw,4.2rem);line-height:1.03;letter-spacing:-.05em}a{color:inherit}</style><main><nav><strong>Portfolio</strong> · <a href="./tot-nghiep/">Tốt nghiệp</a></nav><h1>Đặng Bá Hiền</h1><p>Portfolio đang được chuẩn bị.</p></main></html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfolio của Đặng Bá Hiền, kỹ sư phần mềm chuyên Java, Spring Boot và React.">
+<title>Đặng Bá Hiền — Software Engineer</title>
+<link rel="stylesheet" href="./site.css">
+<script src="./scene.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung chính</a>
+<header class="bar wrap">
+  <a class="brand" href="./" aria-label="Đặng Bá Hiền, trang chủ"><span>bh.</span> Bá Hiền</a>
+  <nav aria-label="Điều hướng chính">
+    <a href="#work">Dự án</a><a href="#about">Giới thiệu</a><a href="./tot-nghiep/">Tốt nghiệp ↗</a>
+  </nav>
+</header>
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="intro">
+      <p class="eyebrow"><span class="dot"></span> Software Engineer · TP. Hồ Chí Minh</p>
+      <h1 id="hero-title">Đặng<br>Bá Hiền<span>.</span></h1>
+      <p class="lede">Mình xây dựng hệ thống nghiệp vụ với Java và Spring Boot, từ API xử lý đơn hàng đến giao diện vận hành bằng React. Mình cũng phát triển dịch vụ bằng Go.</p>
+      <div class="actions"><a class="button" href="#work">Xem dự án ↓</a><a class="plain" href="https://github.com/vincentkudo">GitHub ↗</a><a class="plain" href="https://www.linkedin.com/in/dang-ba-hien-11995939a">LinkedIn ↗</a></div>
+    </div>
+    <div class="scene" aria-hidden="true"><canvas id="sculpture"></canvas></div>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="work-title">
+    <p class="eyebrow">Portfolio</p>
+    <h2 id="work-title">Dự án tiêu biểu</h2>
+    <div class="projects">
+      <article class="project featured">
+        <p class="eyebrow">Kinh nghiệm tại GESO</p>
+        <h3>ERP / DMS</h3>
+        <p>Phát triển luồng tạo, xác nhận, giao và trả đơn hàng cho NutiFood, VitaDairy và Rohto. Phụ trách quy tắc tồn kho khuyến mãi, báo cáo Excel và KPI.</p>
+        <p class="stack">Spring Boot · React · Next.js · AWS</p>
+      </article>
+      <article class="project">
+        <p class="eyebrow">Dự án cá nhân</p>
+        <h3>CinemaStar</h3>
+        <p>Xây dựng hệ thống đặt vé từ chọn ghế đến xác thực vé QR. Dùng Redis để giữ ghế có thời hạn và đối soát giao dịch VNPAY khi callback bị thiếu.</p>
+        <p class="stack">Java · Redis · Kafka · React</p>
+        <a class="plain" href="https://cinestar-fe.vercel.app/movies">Xem demo ↗</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section about" id="about" aria-labelledby="about-title">
+    <div><p class="eyebrow">Giới thiệu</p><h2 id="about-title">Từ trường học đến hệ thống thực tế.</h2></div>
+    <div>
+      <p>Mình tốt nghiệp thủ khoa ngành Công nghệ Thông tin tại HCMUTE vào tháng 12/2026, với GPA 3.84/4.00.</p>
+      <a class="plain" href="./tot-nghiep/">Xem album tốt nghiệp ↗</a>
+    </div>
+  </section>
+</main>
+<footer class="bar wrap footer"><span>Đặng Bá Hiền</span><a href="mailto:hien86446@gmail.com">hien86446@gmail.com ↗</a></footer>
+</body>
+</html>
