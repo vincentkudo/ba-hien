@@ -34,8 +34,8 @@ async function retryUpload(action, onRetry) {
   }
 }
 
-async function sessionRequest(path, code, options = {}) {
-  const headers = { 'X-Upload-Code': code, ...options.headers };
+async function sessionRequest(path, token, options = {}) {
+  const headers = { Authorization: 'Bearer ' + token, ...options.headers };
   const response = await fetch(graduationApiUrl(path), { ...options, headers, signal: AbortSignal.timeout(18_000) });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new ChunkRequestError(response.status, data.error || 'The upload request failed.');
@@ -63,13 +63,13 @@ function rememberFileSession(key, id) {
   } catch {}
 }
 
-function putPart(sessionId, index, body, code, progress) {
+function putPart(sessionId, index, body, token, progress) {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open('PUT', graduationApiUrl(`uploads/sessions/${sessionId}/parts/${index}`));
     xhr.timeout = 120_000;
     xhr.setRequestHeader('Content-Type', 'application/octet-stream');
-    xhr.setRequestHeader('X-Upload-Code', code);
+    xhr.setRequestHeader('Authorization', 'Bearer ' + token);
     xhr.upload.onprogress = (event) => progress(event.loaded);
     xhr.onload = () => {
       if (xhr.status === 204) return resolve();
@@ -82,11 +82,11 @@ function putPart(sessionId, index, body, code, progress) {
   });
 }
 
-async function watchSubmission(sessionId, code, state) {
+async function watchSubmission(sessionId, token, state) {
   for (let attempt = 0; attempt < 7; attempt++) {
     await wait(Math.min(1000 * 2 ** attempt, 10_000));
     try {
-      const result = await sessionRequest(`uploads/sessions/${sessionId}`, code);
+      const result = await sessionRequest(`uploads/sessions/${sessionId}`, token);
       if (result.status === 'received' || result.status === 'published') {
         state.textContent = result.status === 'published' ? 'Published' : 'Ready for review';
         return;
@@ -103,7 +103,7 @@ async function watchSubmission(sessionId, code, state) {
   }
 }
 
-async function sendChunkedFile(entry, code, title, type, contributor) {
+async function sendChunkedFile(entry, token, title, type, contributor) {
   const { file, state } = entry;
   const key = await fileSessionKey(file, contributor);
   const sessionId = readFileSession(key);
@@ -111,7 +111,7 @@ async function sendChunkedFile(entry, code, title, type, contributor) {
   let session;
   if (sessionId) {
     try {
-      session = await retryUpload(() => sessionRequest(`uploads/sessions/${sessionId}`, code), retryMessage);
+      session = await retryUpload(() => sessionRequest(`uploads/sessions/${sessionId}`, token), retryMessage);
       if (session.status === 'failed') {
         rememberFileSession(key, null);
         session = undefined;
@@ -125,7 +125,7 @@ async function sendChunkedFile(entry, code, title, type, contributor) {
   if (!session) {
     const headers = { 'Content-Type': 'application/json', 'X-Contributor-Name': encodeURIComponent(contributor) };
     if (title) headers['X-Media-Title'] = encodeURIComponent(title);
-    session = await sessionRequest('uploads/sessions', code, { method: 'POST', headers, body: JSON.stringify({ type, bytes: file.size }) });
+    session = await sessionRequest('uploads/sessions', token, { method: 'POST', headers, body: JSON.stringify({ type, bytes: file.size }) });
     rememberFileSession(key, session.id);
   }
 
@@ -140,16 +140,16 @@ async function sendChunkedFile(entry, code, title, type, contributor) {
     for (let index = 0; index < session.totalParts; index++) {
       if (uploaded.has(index)) continue;
       const part = file.slice(index * session.partSize, (index + 1) * session.partSize);
-      await retryUpload(() => putPart(session.id, index, part, code, progress), retryMessage);
+      await retryUpload(() => putPart(session.id, index, part, token, progress), retryMessage);
       bytesSent += part.size;
     }
-    session = await retryUpload(() => sessionRequest(`uploads/sessions/${session.id}/complete`, code, { method: 'POST' }), retryMessage);
+    session = await retryUpload(() => sessionRequest(`uploads/sessions/${session.id}/complete`, token, { method: 'POST' }), retryMessage);
   }
 
   if (session.status === 'failed') throw new Error(session.error || 'The file could not be processed.');
   if (session.status === 'published') return 'Published';
   if (session.status === 'received') return 'Ready for review';
   if (session.status === 'interrupted') return 'Received · processing needs attention';
-  watchSubmission(session.id, code, state);
+  watchSubmission(session.id, token, state);
   return 'Received · processing';
 }

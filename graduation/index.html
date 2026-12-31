@@ -74,7 +74,7 @@
       <p>Share your graduation photos, videos, and audio recordings.</p>
     </div>
     <p id="upload-status" class="gallery-status upload-status" role="status"></p>
-    <form id="contribution-form">
+    <form id="contribution-form" method="post">
       <div class="contribution-fields">
         <label>Your name <input name="contributor" maxlength="60" required autocomplete="name" placeholder="Name shown in the album"></label>
         <label>Contribution code <input name="code" type="password" required autocomplete="off" minlength="8"></label>
@@ -82,9 +82,6 @@
       </div>
       <label class="upload-drop">
         <strong>Choose photos, videos, or audio</strong>
-        <span>Photos: JPG, PNG, WebP, GIF, AVIF, HEIC, HEIF, TIFF</span>
-        <span>Video: MP4, MOV, WebM, M4V, MKV, AVI, MPEG, 3GP, MTS</span>
-        <span>Audio: MP3, M4A, WAV, FLAC, OGG, Opus, AAC</span>
         <span id="upload-limits" hidden></span>
         <input name="files" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.gif,.avif,.heic,.heif,.tif,.tiff,.mp4,.mov,.webm,.m4v,.mkv,.avi,.mpg,.mpeg,.3gp,.mts,.m2ts,.ts,.mp3,.m4a,.wav,.flac,.ogg,.oga,.opus,.aac">
       </label>
