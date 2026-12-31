@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Photos and videos from Đặng Bá Hiền’s graduation at HCMUTE.">
+<meta name="description" content="Đặng Bá Hiền’s graduation invitation, photos, and videos. HCMUTE, January 9, 2027.">
 <title>Graduation — Đặng Bá Hiền</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Lora:wght@500;600&amp;display=swap">
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="../tot-nghiep/album.css">
 <script src="../tot-nghiep/album-data.js" defer></script>
@@ -17,18 +17,53 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar wrap">
   <a class="brand" href="../" aria-label="Đặng Bá Hiền, home">Đặng Bá Hiền</a>
-  <nav aria-label="Main navigation"><a href="../">← Portfolio</a></nav>
+  <nav aria-label="Main navigation">
+    <a href="#invitation">Invitation</a>
+    <a href="#memories">Album</a>
+    <a href="../">Portfolio <span aria-hidden="true">↗</span></a>
+  </nav>
 </header>
 <main id="main" class="wrap">
   <section class="album-hero" aria-labelledby="album-title">
-    <div>
-      <p class="eyebrow">HCMUTE · December 2026</p>
-      <h1 id="album-title">Graduation<br>day<span>.</span></h1>
-      <p class="lede">Photos and videos from a day shared with family, teachers, and friends.</p>
+    <div class="cover-copy">
+      <p class="eyebrow">HCMUTE · January 9, 2027</p>
+      <h1 id="album-title">Graduation</h1>
+      <p class="lede">Celebrate with me at HCMUTE and come back for photos and videos from the day.</p>
+      <div class="album-actions">
+        <a class="album-button" href="#invitation">View invitation <span aria-hidden="true">↓</span></a>
+        <a class="album-link" href="#memories">View album <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
-    <div class="year-art" aria-hidden="true"><span>20</span><span>26</span></div>
+    <figure class="album-cover">
+      <img src="../assets/graduation-cover.jpg" alt="" width="1200" height="800" fetchpriority="high">
+    </figure>
   </section>
-  <section class="section" aria-labelledby="gallery-title">
+
+  <section class="invitation-section" id="invitation" aria-labelledby="invitation-title">
+    <header class="invitation-heading">
+      <h2 id="invitation-title">Invitation</h2>
+      <p>I’d love to see you at my graduation celebration.</p>
+      <dl class="event-details">
+        <div>
+          <dt>When</dt>
+          <dd><time datetime="2027-01-09T11:00:00+07:00">Saturday, January 9, 2027</time><br>11:00 AM–12:00 PM</dd>
+        </div>
+        <div>
+          <dt>Where</dt>
+          <dd>HCMUTE auditorium<br>1 Võ Văn Ngân, Thủ Đức, Ho Chi Minh City</dd>
+        </div>
+      </dl>
+      <div class="album-actions">
+        <a class="album-button" href="../assets/graduation-invitation.png" download="dang-ba-hien-graduation-invitation.png">Download PNG <span aria-hidden="true">↓</span></a>
+        <a class="album-link" href="https://www.google.com/maps/search/?api=1&amp;query=HCMUTE%2C%201%20Vo%20Van%20Ngan%2C%20Thu%20Duc">Directions <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <figure class="invitation-card">
+      <img src="../assets/graduation-invitation-preview.webp" alt="Graduation invitation from Đặng Bá Hiền to everyone" width="816" height="1161" loading="lazy" decoding="async">
+    </figure>
+  </section>
+
+  <section class="section memories" id="memories" aria-labelledby="gallery-title">
     <h2 id="gallery-title">Photos &amp; videos</h2>
     <div class="filters" aria-label="Filter album" hidden>
       <button type="button" data-filter="all" aria-pressed="true">All</button>
@@ -40,7 +75,7 @@
     <noscript><p>Enable JavaScript to view the album.</p></noscript>
   </section>
 </main>
-<footer class="bar wrap footer"><span>Đặng Bá Hiền</span><a href="../">Back to portfolio ↗</a></footer>
+<footer class="bar wrap footer"><a href="../">Back to portfolio <span aria-hidden="true">↗</span></a></footer>
 <dialog id="viewer" aria-labelledby="caption">
   <form method="dialog"><button type="submit" aria-label="Close media viewer">×</button></form>
   <div id="media"></div>
