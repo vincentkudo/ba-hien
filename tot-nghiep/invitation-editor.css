@@ -1,0 +1,56 @@
+.invitation-editor {
+  display: grid;
+  grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr);
+  align-items: start;
+  gap: clamp(1.4rem, 5vw, 4rem);
+  padding-block: clamp(2rem, 6vw, 5rem);
+}
+.invitation-editor h1 { font-size: clamp(2.4rem, 4.8vw, 4.15rem); margin-bottom: .8rem; }
+.invitation-editor section p { color: var(--muted); line-height: 1.6; }
+#invitation-form { display: grid; gap: .55rem; max-width: 25rem; }
+#invitation-form label { font-weight: 600; font-size: .87rem; }
+#invitation-form input { min-width: 0; border: 1px solid #c9bfb0; border-radius: .55rem; padding: .7rem; font: inherit; }
+#invitation-form button { justify-self: start; margin-top: .35rem; border: 0; cursor: pointer; }
+#invitation-form button:disabled { cursor: wait; opacity: .65; }
+#invitation-status { margin-top: .8rem; }
+.invitation-render { container-type: inline-size; width: 100%; max-width: 680px; }
+.invitation-render.export-copy { position: fixed; left: -10000px; top: 0; width: 680px; }
+.personal-card {
+  position: relative;
+  padding: 5.3cqw 5.6cqw;
+  background: radial-gradient(ellipse at 6% 14%, #b9cfdc, transparent 52%), linear-gradient(145deg, #d9e7ee, #eef4f4 72%, #d4e4ea);
+  color: #213d5e;
+  text-align: center;
+  font: 400 clamp(.65rem, 2.75cqw, 1.12rem)/1.45 system-ui, sans-serif;
+  outline: 1px solid #a68a59;
+  outline-offset: -1.8cqw;
+  overflow-wrap: anywhere;
+}
+.school-identity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqw;
+  font-size: .91em;
+  font-weight: 600;
+  text-align: left;
+  margin-bottom: 3.3cqw;
+}
+.school-identity img { width: 8cqw; height: auto; }
+.guest-invite { max-width: 32em; margin: 0 auto 2.2cqw; }
+.personal-card h2 {
+  color: #162e4c;
+  font: 700 clamp(1.1rem, 5.4cqw, 2.45rem)/1.2 system-ui, sans-serif;
+  letter-spacing: -.035em;
+  margin: 0 0 1.2cqw;
+}
+.graduate-name { color: #755728; font-size: 1.4em; font-weight: 650; margin-bottom: 2.7cqw; }
+.personal-details { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center; gap: 3.5cqw; }
+.invite-portrait { display: block; width: 100%; height: auto; border: .5cqw solid white; border-radius: .75cqw; filter: brightness(1.12) saturate(.94); }
+.event-time, .event-contact { font-size: .84em; font-weight: 650; margin-bottom: 1.35cqw; }
+.event-place { font-size: .76em; line-height: 1.38; margin-bottom: 1.45cqw; }
+.invitation-qr { display: block; width: 16cqw; height: auto; margin: 0 auto 1.15cqw; }
+.event-contact { margin-bottom: 0; }
+@media (max-width: 760px) {
+  .invitation-editor { grid-template-columns: 1fr; }
+}

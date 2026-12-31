@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Create and download a personalized invitation to Đặng Bá Hiền’s graduation.">
+<title>Create an invitation — Đặng Bá Hiền</title>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="./album.css">
+<link rel="stylesheet" href="./invitation-editor.css">
+<script src="./vendor/html-to-image.min.js" defer></script>
+<script src="./invitation-editor.js" defer></script>
+</head>
+<body class="album">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar wrap">
+  <a class="brand" href="../">Profile</a>
+  <nav aria-label="Main navigation"><a href="./#invitation">← Graduation</a></nav>
+</header>
+<main id="main" class="wrap invitation-editor">
+  <section aria-labelledby="editor-heading">
+    <h1 id="editor-heading">Create an invitation</h1>
+    <p>Add a guest’s name and download their card.</p>
+    <form id="invitation-form">
+      <label for="guest">Guest name</label>
+      <input id="guest" name="guest" maxlength="60" placeholder="Enter a name" autocomplete="off" required>
+      <button class="album-button" type="submit">Download PNG <span aria-hidden="true">↓</span></button>
+    </form>
+    <p id="invitation-status" role="status"></p>
+  </section>
+  <div class="invitation-render">
+    <article class="personal-card" lang="vi">
+      <p class="school-identity"><img src="../assets/graduation-school-logo.png" width="150" height="182" alt="">Trường Đại học Công nghệ Kỹ thuật TP. Hồ Chí Minh</p>
+      <p class="guest-invite" id="guest-invite" aria-live="polite">Trân trọng kính mời <strong>mọi người</strong> đến chung vui nhân dịp tốt nghiệp.</p>
+      <h2 lang="en">Graduation Ceremony</h2>
+      <p class="graduate-name">Bá Hiền</p>
+      <div class="personal-details">
+        <img class="invite-portrait" src="../assets/portrait.jpg" width="900" height="900" alt="Đặng Bá Hiền">
+        <div>
+          <p class="event-time"><time datetime="2027-01-09T11:00:00+07:00">11h00–12h00 · 09/01/2027</time></p>
+          <p class="event-place"><strong>Hội trường</strong><br>Trường Đại học Công nghệ Kỹ thuật TP. Hồ Chí Minh<br>Số 1 Võ Văn Ngân, phường Thủ Đức, TP.HCM</p>
+          <img class="invitation-qr" src="../assets/graduation-qr.png" width="360" height="360" alt="Mã QR mở trang tốt nghiệp">
+          <p class="event-contact">Liên hệ · 0364 460 630</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</main>
+</body>
+</html>

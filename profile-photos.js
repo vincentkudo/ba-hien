@@ -1,25 +1,44 @@
 const photoStack = document.querySelector('.portrait-stack');
-const photos = [...photoStack.querySelectorAll('img')];
+const photoSlots = [...photoStack.querySelectorAll('img')];
 const photoCount = document.querySelector('[data-photo-count]');
 const photoDescription = document.querySelector('[data-photo-description]');
+const profilePhotos = photoSlots.map((slot) => ({ src: slot.src, alt: slot.alt }));
+let frontSlot = 0;
 let activePhoto = 0;
 
-function showPhoto(index) {
-  activePhoto = index;
-  photoStack.dataset.active = String(index);
-  for (const [photoIndex, photo] of photos.entries()) {
-    photo.setAttribute('aria-hidden', String(photoIndex !== index));
-  }
-  photoCount.textContent = `${index + 1} / ${photos.length}`;
-  photoDescription.textContent = ` · ${photos[index].alt}`;
+function nextPhoto() {
+  activePhoto = (activePhoto + 1) % profilePhotos.length;
+  frontSlot = 1 - frontSlot;
+  const photo = profilePhotos[activePhoto];
+  photoSlots[frontSlot].src = photo.src;
+  photoSlots[frontSlot].alt = photo.alt;
+  photoStack.dataset.active = String(frontSlot);
+  announcePhoto();
 }
 
-function nextPhoto() {
-  showPhoto((activePhoto + 1) % photos.length);
+function announcePhoto() {
+  for (const [index, slot] of photoSlots.entries()) {
+    slot.setAttribute('aria-hidden', String(index !== frontSlot));
+  }
+  photoCount.textContent = `${activePhoto + 1} / ${profilePhotos.length}`;
+  photoDescription.textContent = ` · ${profilePhotos[activePhoto].alt}`;
+}
+
+async function addUploadedProfilePhotos() {
+  let offset = 0;
+  const uploaded = [];
+  do {
+    const page = await graduationMediaPage('profile', offset);
+    uploaded.push(...page.items.map((item) => ({ src: item.poster || item.src, alt: item.title })));
+    offset = page.nextOffset;
+  } while (offset !== null);
+  profilePhotos.push(...uploaded);
+  announcePhoto();
 }
 
 photoStack.addEventListener('click', nextPhoto);
-showPhoto(activePhoto);
+announcePhoto();
+if (graduationApiUrl('media')) addUploadedProfilePhotos().catch(() => {});
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let tiltFrame;

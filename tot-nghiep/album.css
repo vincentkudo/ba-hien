@@ -135,3 +135,49 @@
   .album .bar { min-height: 64px; }
   .album-hero { padding: 1.25rem; }
 }
+
+.invitation-card:hover, .invitation-card:focus-visible { border-color: var(--accent); }
+.gallery { grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr)); gap: 1.15rem; }
+.tile { box-shadow: 0 .35rem 1rem #2734510a; }
+.tile-label { font-size: .93rem; font-weight: 600; line-height: 1.45; }
+.play { display: grid; place-items: center; width: 3rem; aspect-ratio: 1; padding: 0; }
+.gallery-more { margin-block: 1.3rem; border: 0; cursor: pointer; }
+.gallery-status { margin-block: .6rem 0; color: var(--muted); font-size: .89rem; line-height: 1.5; }
+.gallery-status:empty { display: none; }
+.contributions {
+  margin-top: clamp(1.7rem, 5vw, 3.2rem);
+  padding: clamp(1.1rem, 4vw, 2.5rem);
+  background: #fffaf2;
+  border: 1px solid #ded4c5;
+  border-radius: 1rem;
+}
+.contributions h3 { font-size: clamp(1.15rem, 2.6vw, 1.75rem); margin-bottom: .55rem; }
+.contributions p { color: var(--muted); }
+.contributions form { margin-top: 1.4rem; }
+.contribution-fields { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.contribution-fields label { display: grid; gap: .4rem; font-size: .89rem; font-weight: 600; }
+.contribution-fields label span { font-weight: 400; }
+.contribution-fields input, .upload-drop {
+  min-width: 0;
+  border: 1px solid #c9bfb0;
+  border-radius: .55rem;
+  padding: .65rem .8rem;
+  color: inherit;
+  background: #fffefa;
+  font: inherit;
+}
+.upload-drop { display: grid; gap: .45rem; margin-block: 1rem; padding: 1rem; border-style: dashed; }
+.upload-drop span, .upload-consent { font-size: .85rem; line-height: 1.55; color: var(--muted); }
+.upload-drop input { max-width: 100%; }
+.upload-consent { display: flex; align-items: flex-start; gap: .45rem; }
+.upload-queue { list-style: none; padding: 0; margin-block: .85rem; }
+.upload-queue li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: .8rem; padding: .45rem 0; border-bottom: 1px solid var(--line); font-size: .84rem; overflow-wrap: anywhere; }
+.upload-queue li span + span { color: var(--muted); }
+.contributions button { border: 0; cursor: pointer; }
+.contributions button:disabled, .gallery-more:disabled { opacity: .65; cursor: wait; }
+#media-download:not([hidden]) { display: inline-block; margin-top: .65rem; }
+@media (max-width: 600px) {
+  .contribution-fields { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: repeat(auto-fill, minmax(min(100%, 154px), 1fr)); }
+}
+.album [hidden] { display: none !important; }
