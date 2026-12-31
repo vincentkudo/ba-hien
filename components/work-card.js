@@ -29,6 +29,9 @@ template.innerHTML = `
     ::slotted(p) {
       margin: 0;
       color: var(--muted, #44544e);
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
     }
 
     @media (641px <= width <= 850px) {
