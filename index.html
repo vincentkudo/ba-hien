@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="./site.css">
 <link rel="stylesheet" href="./portfolio.css">
+<script src="./profile-photos.js" defer></script>
 </head>
 <body class="portfolio">
 <a class="skip" href="#main">Skip to content</a>
@@ -34,7 +35,14 @@
       </div>
     </div>
     <figure class="portrait">
-      <img src="./assets/portrait.jpg" width="900" height="900" alt="Mirror portrait of Đặng Bá Hiền wearing glasses" fetchpriority="high">
+      <button class="portrait-stack" type="button" aria-label="Show next profile photo" data-active="0">
+        <img src="./assets/portrait.jpg" width="900" height="900" alt="Mirror portrait of Đặng Bá Hiền wearing glasses" fetchpriority="high">
+        <img src="./assets/github-avatar.jpg" width="460" height="460" alt="Đặng Bá Hiền watching fireworks">
+      </button>
+      <figcaption class="portrait-caption">
+        <span role="status" class="portrait-count"><span class="visually-hidden">Photo </span><span data-photo-count>1 / 2</span><span class="visually-hidden" data-photo-description> · Mirror portrait of Đặng Bá Hiền wearing glasses</span></span>
+        <button class="portrait-next" type="button">Next photo <span aria-hidden="true">→</span></button>
+      </figcaption>
     </figure>
   </section>
 
@@ -116,17 +124,16 @@
   </section>
 
   <section class="education" id="education" aria-labelledby="education-title">
-    <img src="./assets/github-avatar.jpg" width="460" height="460" alt="Đặng Bá Hiền watching fireworks" loading="lazy" decoding="async">
+    <h2 id="education-title">Education</h2>
     <div>
-      <h2 id="education-title">Education</h2>
       <p class="school">Information Technology · HCMUTE</p>
       <p class="education-meta">Valedictorian · GPA 3.84/4.00 · December 2026</p>
       <a class="text-link" href="./tot-nghiep/">Graduation album <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 </main>
-<footer class="bar wrap footer">
-  <span>Đặng Bá Hiền</span>
+<footer class="bar wrap footer contact" aria-label="Contact">
+  <a href="https://www.facebook.com/anghien.164571">Facebook <span aria-hidden="true">↗</span></a>
   <a href="mailto:hien86446@gmail.com">hien86446@gmail.com <span aria-hidden="true">↗</span></a>
 </footer>
 </body>

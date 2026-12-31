@@ -22,6 +22,7 @@
   letter-spacing: .025em;
 }
 .portfolio .bar { min-height: 76px; gap: .75rem; }
+.portfolio .contact { justify-content: flex-end; gap: .7rem 1.45rem; }
 .wordmark { font-size: 1rem; font-weight: 700; white-space: nowrap; letter-spacing: -.035em; }
 .intro {
   display: grid;
@@ -49,29 +50,80 @@
 .text-link { font-size: .87rem; font-weight: 600; text-decoration-thickness: 1px; }
 .text-link:hover { color: var(--accent); }
 .portrait {
-  position: relative;
-  isolation: isolate;
-  width: 88%;
-  max-width: 345px;
+  width: 100%;
+  max-width: 410px;
   justify-self: center;
   margin: 0;
 }
-.portrait::before, .portrait::after {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: 1rem;
-  content: "";
-}
-.portrait::before { background: #e3a488; transform: rotate(7deg) translate(.3rem, .1rem); }
-.portrait::after { background: #e4ddd1; transform: rotate(-8deg) translate(-.4rem, .3rem); }
-.portrait img {
-  display: block;
+.portrait-stack {
+  display: grid;
+  position: relative;
+  isolation: isolate;
   width: 100%;
-  height: auto;
-  border: 1px solid #fff8ed;
+  aspect-ratio: 1.22;
+  padding: 0;
+  border: 0;
   border-radius: 1rem;
-  box-shadow: 0 1.25rem 2.6rem #33261f36, 0 .3rem 1rem #372a222e;
+  background: radial-gradient(ellipse at 52% 65%, #dfdbcfcf, transparent 72%);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.portrait-stack img {
+  position: absolute;
+  width: 66%;
+  height: auto;
+  border: .35rem solid #fffaf2;
+  border-radius: .9rem;
+  box-shadow: 0 1rem 2.25rem #33261f39, 0 .3rem .6rem #372a222e;
+  pointer-events: none;
+  transition: transform 220ms ease;
+}
+.portrait-stack img:first-child {
+  z-index: 2;
+  inset: 7% auto auto 6%;
+  transform: rotate(-5deg);
+}
+.portrait-stack img:nth-child(2) {
+  z-index: 1;
+  inset: 12% 6% auto auto;
+  transform: rotate(9deg) scale(.94);
+}
+.portrait-stack[data-active="1"] img:first-child {
+  z-index: 1;
+  transform: rotate(-9deg) scale(.94);
+}
+.portrait-stack[data-active="1"] img:nth-child(2) {
+  z-index: 2;
+  transform: rotate(5deg) translateY(-5%);
+}
+.portrait-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+  width: 83%;
+  margin: .4rem auto 0;
+  color: var(--muted);
+  font-size: .76rem;
+}
+.portrait-next {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+.portrait-next:hover { color: var(--accent); text-decoration: underline; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait-stack img { transition: none; }
 }
 .work { padding-block: 1.75rem clamp(2rem, 5vw, 4rem); border-top: 1px solid var(--line); }
 .case-study { overflow: hidden; border: 1px solid var(--line); border-radius: 1.2rem; background: #fffdf9; }
@@ -116,7 +168,7 @@
 .workflow li:not(:last-child)::after { content: "  ›"; color: var(--accent); }
 .education {
   display: grid;
-  grid-template-columns: 10rem minmax(0, 1fr);
+  grid-template-columns: minmax(0, .7fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(1.1rem, 4vw, 3rem);
   margin-bottom: 3rem;
@@ -124,8 +176,7 @@
   background: #ede9e2;
   border-radius: 1.2rem;
 }
-.education img { display: block; width: 100%; height: auto; border-radius: .65rem; box-shadow: 0 .6rem 1.2rem #261b162b; }
-.education h2 { margin-bottom: .65rem; }
+.education h2 { margin-bottom: 0; }
 .school { margin-bottom: .45rem; font-weight: 600; line-height: 1.6; }
 .education-meta { line-height: 1.65; color: var(--muted); font-size: .9rem; }
 @media (max-width: 800px) {
@@ -136,11 +187,12 @@
 @media (max-width: 540px) {
   .portfolio .bar { min-height: 64px; }
   .portfolio .bar nav { gap: .55rem; font-size: .72rem; }
-  .wordmark { font-size: .83rem; }
+  .portfolio .contact { justify-content: flex-end; gap: .7rem 1.45rem; }
+.wordmark { font-size: .83rem; }
   .intro { grid-template-columns: 1fr; gap: 2.3rem; padding-block: 2.75rem; }
-  .portrait { width: min(79%, 260px); }
+  .portrait { width: min(95%, 365px); }
   .tech-grid { grid-template-columns: 1fr; }
-  .education { grid-template-columns: 4.75rem minmax(0, 1fr); }
+  .education { grid-template-columns: 1fr; gap: .95rem; }
   .education h2 { font-size: 1.6rem; }
 }
 
