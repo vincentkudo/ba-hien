@@ -1,53 +1,3 @@
-.portfolio {
-  --paper: #f7f4ed;
-  --ink: #182e2d;
-  --muted: #44544e;
-  --accent: #8a422d;
-  --display: "Lora", Georgia, serif;
-  --body: "Source Sans 3", system-ui, sans-serif;
-  --inset: clamp(1.25rem, 4.5vw, 4rem);
-  --section-gap: clamp(3.5rem, 7vw, 6.5rem);
-  background: linear-gradient(155deg, #eee8db, transparent 36rem), var(--paper);
-  color: var(--ink);
-  font: 400 clamp(1rem, .9rem + .25vw, 1.125rem)/1.6 var(--body);
-}
-.portfolio ::selection { color: #fff; background: #496457; }
-.portfolio h1, .portfolio h2, .portfolio h3 {
-  font-family: var(--display);
-  font-weight: 500;
-  letter-spacing: -.045em;
-  line-height: 1.2;
-}
-.portfolio h1 {
-  font-size: clamp(2.55rem, 6vw, 5.6rem);
-  margin: .22em 0 .3em;
-}
-.portfolio h2 { font-size: clamp(2.375rem, 5.1vw, 4.6rem); margin-bottom: .4em; }
-.portfolio h3 { font-size: clamp(1.95rem, 4.1vw, 3.75rem); margin-bottom: .42em; }
-.portfolio .eyebrow {
-  color: var(--accent);
-  font: 650 1rem/1.5 var(--body);
-  letter-spacing: .025em;
-  text-transform: none;
-}
-.portfolio .bar { min-height: 86px; gap: .6rem 1rem; border: 0; }
-.portfolio .bar nav { align-items: center; gap: .2rem clamp(.65rem, 2.2vw, 1.9rem); font-size: 1rem; }
-.portfolio .bar a { display: inline-flex; align-items: center; gap: .35em; min-height: 44px; }
-.portfolio .bar a:hover { color: var(--accent); }
-.wordmark {
-  font: 600 1.45rem/1.1 var(--display);
-  letter-spacing: -.045em;
-}
-.wordmark::before {
-  content: "";
-  width: .53em;
-  aspect-ratio: 1;
-  transform: rotate(45deg);
-  border-radius: 2px;
-  background: #a9563c;
-}
-.nav-album { padding-inline: .9rem; border-radius: 3rem; background: #e5e8dd; }
-
 .intro {
   display: grid;
   grid-template-columns: minmax(0, 1.13fr) minmax(0, .87fr);
@@ -68,27 +18,6 @@
 }
 .intro-lede p { margin: 0; }
 .intro-lede p + p { margin-top: .75em; }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.3rem; margin-top: 1.45rem; }
-.button, .text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: .55rem;
-  min-height: 44px;
-  font-size: 1.05rem;
-  font-weight: 650;
-  line-height: 1.35;
-}
-.button {
-  padding: .8rem 1.1rem;
-  border-radius: .55rem;
-  background: #203d37;
-  color: #fff;
-  text-decoration: none;
-}
-.button:hover { background: #355e50; }
-.text-link { text-decoration-thickness: 1px; }
-.text-link:hover { color: var(--accent); }
-
 .portrait {
   width: 100%;
   isolation: isolate;
@@ -169,19 +98,10 @@
 
 .work, .experience, .education { margin-top: var(--section-gap); scroll-margin-top: 1rem; }
 .work { margin-top: clamp(3.4rem, 5.8vw, 5.2rem); }
-.section-title::after {
-  content: "";
-  display: block;
-  width: 2.6rem;
-  height: .3rem;
-  margin-top: .35em;
-  border-radius: 1rem;
-  background: #a7583d;
-}
 .case-study, .education-panel {
   overflow: hidden;
-  border-radius: clamp(1.15rem, 2.5vw, 2rem);
-  background: #fffcf5;
+  border-radius: var(--panel-radius);
+  background: var(--surface);
   box-shadow: 0 .65rem 2.4rem #43331f12;
 }
 .case-study + .case-study { margin-top: clamp(2rem, 4vw, 3.6rem); }
@@ -365,11 +285,11 @@
 .education { margin-bottom: clamp(2rem, 5vw, 4rem); }
 .education-panel {
   grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
-  background: radial-gradient(ellipse at 95% 0%, #49614c, transparent 80%), #203730;
-  color: #f9f2e5;
+  background: radial-gradient(ellipse at 95% 0%, var(--dark-highlight), transparent 80%), var(--dark-surface);
+  color: var(--on-dark);
 }
 .education h3 { font-size: clamp(1.75rem, 3.8vw, 3.15rem); margin-bottom: .25em; }
-.school { margin-bottom: .7em; font-weight: 650; color: #f3d2a2; }
+.school { margin-bottom: .7em; font-weight: 650; color: var(--gold); }
 .education-copy { margin-bottom: 1.1rem; color: #e2e8df; }
 .education .button { background: #e9e4d3; color: var(--ink); }
 .education .button:hover { background: #f7edda; }
@@ -389,8 +309,6 @@
 .education-award > div:first-child dd { font-size: clamp(2.1rem, 4.25vw, 3.75rem); }
 .education-award dd span { font-size: .55em; letter-spacing: 0; }
 .portfolio .contact {
-  justify-content: flex-end;
-  padding-block: .7rem;
   font-size: 1.05rem;
   overflow-wrap: anywhere;
 }
@@ -402,18 +320,13 @@
   .work-card-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
-  .portfolio > .bar:first-of-type { align-items: flex-start; flex-direction: column; padding-block: .35rem .65rem; gap: 0; }
-  .portfolio .bar nav { column-gap: .8rem; }
-  .nav-album { padding-inline: .55rem; }
   .intro, .education-panel { grid-template-columns: minmax(0, 1fr); }
   .intro { margin-top: .7rem; }
   .intro-copy { padding-block: 0; }
-  .portfolio h1 { font-size: clamp(2.4rem, 8vw, 3.8rem); }
   .portrait { width: min(100%, 27rem); justify-self: center; }
   .project-contributions > div, .work-feature {
     grid-template-columns: minmax(0, 1fr);
   }
-  .portfolio .contact { justify-content: flex-start; }
 }
 @media (max-width: 360px) {
   .workflow { margin-inline: -.25rem; }

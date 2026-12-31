@@ -20,12 +20,11 @@
 <body class="album">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar wrap">
-  <a class="brand" href="../">Profile</a>
+  <a class="wordmark" href="../">Profile</a>
   <nav aria-label="Main navigation">
     <a href="#invitation">Invitation</a>
     <a href="#contribute">Upload</a>
-    <a href="#memories">Album</a>
-    <a href="../">Portfolio <span aria-hidden="true">↗</span></a>
+    <a class="nav-highlight" href="#memories">Album</a>
   </nav>
 </header>
 <main id="main" class="wrap">
@@ -34,9 +33,9 @@
       <p class="eyebrow">HCMUTE · January 9, 2027</p>
       <h1 id="album-title">Graduation</h1>
       <p class="lede">Celebrate with me at HCMUTE and come back for photos and videos from the day.</p>
-      <div class="album-actions">
-        <a class="album-button" href="#invitation">View invitation <span aria-hidden="true">↓</span></a>
-        <a class="album-link" href="#memories">View album <span aria-hidden="true">↓</span></a>
+      <div class="actions">
+        <a class="button" href="#invitation">View invitation <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="#memories">View album <span aria-hidden="true">↓</span></a>
       </div>
     </div>
     <figure class="album-cover">
@@ -46,7 +45,7 @@
 
   <section class="invitation-section" id="invitation" aria-labelledby="invitation-title">
     <header class="invitation-heading">
-      <h2 id="invitation-title">Invitation</h2>
+      <h2 class="section-title" id="invitation-title">Invitation</h2>
       <p>I’d love to see you at my graduation celebration.</p>
       <dl class="event-details">
         <div>
@@ -58,9 +57,9 @@
           <dd>HCMUTE auditorium<br>1 Võ Văn Ngân, Thủ Đức, Ho Chi Minh City</dd>
         </div>
       </dl>
-      <div class="album-actions">
-        <a class="album-button" href="../assets/graduation-invitation.png" download="dang-ba-hien-graduation-invitation.png">Download PNG <span aria-hidden="true">↓</span></a>
-        <a class="album-link" href="https://www.google.com/maps/search/?api=1&amp;query=HCMUTE%2C%201%20Vo%20Van%20Ngan%2C%20Thu%20Duc">Directions <span aria-hidden="true">↗</span></a>
+      <div class="actions">
+        <a class="button" href="../assets/graduation-invitation.png" download="dang-ba-hien-graduation-invitation.png">Download PNG <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=HCMUTE%2C%201%20Vo%20Van%20Ngan%2C%20Thu%20Duc">Directions <span aria-hidden="true">↗</span></a>
       </div>
     </header>
     <a class="invitation-card" href="../graduation/create-invitation" aria-label="Create a personalized invitation">
@@ -70,14 +69,14 @@
 
   <section class="contributions" id="contribute" aria-labelledby="contributions-title">
     <div class="contribution-intro">
-      <h2 id="contributions-title">Upload memories</h2>
+      <h2 class="section-title" id="contributions-title">Upload memories</h2>
       <p>Share your graduation photos, videos, and audio recordings.</p>
     </div>
     <p id="upload-status" class="gallery-status upload-status" role="status"></p>
     <form id="contribution-form" method="post">
       <div class="contribution-fields">
-        <label>Your name <input name="contributor" maxlength="60" required autocomplete="name" placeholder="Name shown in the album"></label>
-        <label class="caption-field">Caption <span>(optional)</span> <input name="caption" maxlength="100" placeholder="A moment from graduation day"></label>
+        <label>Your name <input class="text-input" name="contributor" maxlength="60" required autocomplete="name" placeholder="Name shown in the album"></label>
+        <label>Caption <span>(optional)</span> <input class="text-input" name="caption" maxlength="100" placeholder="A moment from graduation day"></label>
       </div>
       <label class="upload-drop">
         <strong>Choose photos, videos, or audio</strong>
@@ -86,14 +85,14 @@
       </label>
       <p class="upload-consent">By submitting, you agree that anyone can view and download the original files after they are published.</p>
       <ul id="upload-queue" class="upload-queue" aria-label="Selected files"></ul>
-      <button class="album-button" type="submit">Submit files</button>
+      <button class="button" type="submit">Submit files</button>
     </form>
   </section>
 
-  <section class="section memories" id="memories" aria-labelledby="gallery-title">
+  <section class="memories" id="memories" aria-labelledby="gallery-title">
     <div class="memories-heading">
-      <h2 id="gallery-title">Photos, videos &amp; audio</h2>
-      <label class="album-search">Search album <input id="album-search" type="search" maxlength="100" placeholder="Name or caption"></label>
+      <h2 class="section-title" id="gallery-title">Photos, videos &amp; audio</h2>
+      <label class="album-search">Search album <input class="text-input" id="album-search" type="search" maxlength="100" placeholder="Name or caption"></label>
     </div>
     <div class="filters" aria-label="Filter album" hidden>
       <button type="button" data-filter="all" aria-pressed="true">All</button>
@@ -119,7 +118,7 @@
   <p id="caption"></p>
   <p id="media-contributor" class="media-contributor" hidden></p>
   <p id="media-playback-status" class="media-contributor" role="status" hidden></p>
-  <a id="media-download" class="album-link">Download original <span aria-hidden="true">↓</span></a>
+  <a id="media-download" class="text-link">Download original <span aria-hidden="true">↓</span></a>
 </dialog>
 </body>
 </html>
