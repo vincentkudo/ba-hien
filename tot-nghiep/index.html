@@ -1,2 +1,47 @@
 <!doctype html>
-<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Graduation Ceremony · Bá Hiền</title><style>body{margin:0;min-height:100svh;display:grid;place-items:center;background:#e8eff3;color:#173248;font:17px/1.55 system-ui,sans-serif}main{width:min(85%,36rem);border-top:2px solid #a58654;padding:2rem 0}h1{font-size:clamp(2.4rem,8vw,4.2rem);line-height:1.03;letter-spacing:-.05em;margin:.3em 0}a{color:inherit}</style><main><nav><a href="../">Bá Hiền</a> · <strong>Tốt nghiệp</strong></nav><h1 lang="en">Graduation Ceremony</h1><p>Đặng Bá Hiền · 09/01/2027</p><p>Trang kỷ niệm tốt nghiệp đang được chuẩn bị.</p></main></html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Album ảnh và video tốt nghiệp của Đặng Bá Hiền tại HCMUTE.">
+<title>Tốt nghiệp — Đặng Bá Hiền</title>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/tot-nghiep/album.css">
+<script src="/tot-nghiep/album-data.js" defer></script>
+<script src="/tot-nghiep/album.js" defer></script>
+</head>
+<body class="album">
+<a class="skip" href="#main">Đến nội dung chính</a>
+<header class="bar wrap">
+  <a class="brand" href="/" aria-label="Đặng Bá Hiền, trang chủ"><span>bh.</span> Bá Hiền</a>
+  <nav aria-label="Điều hướng chính"><a href="/">← Portfolio</a></nav>
+</header>
+<main id="main" class="wrap">
+  <section class="album-hero" aria-labelledby="album-title">
+    <div>
+      <p class="eyebrow">HCMUTE · Tháng 12/2026</p>
+      <h1 id="album-title">Ngày<br>tốt nghiệp<span>.</span></h1>
+      <p class="lede">Một album giữ lại những khoảnh khắc cùng gia đình, thầy cô và bạn bè.</p>
+    </div>
+    <div class="year-art" aria-hidden="true"><span>20</span><span>26</span></div>
+  </section>
+  <section class="section" aria-labelledby="gallery-title">
+    <h2 id="gallery-title">Ảnh &amp; video</h2>
+    <div class="filters" aria-label="Lọc album" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">Tất cả</button>
+      <button type="button" data-filter="image" aria-pressed="false">Ảnh</button>
+      <button type="button" data-filter="video" aria-pressed="false">Video</button>
+    </div>
+    <p class="empty" id="empty">Album chưa có ảnh hoặc video.</p>
+    <div id="gallery" class="gallery"></div>
+    <noscript><p>Bật JavaScript để xem album.</p></noscript>
+  </section>
+</main>
+<footer class="bar wrap footer"><span>Đặng Bá Hiền</span><a href="/">Về portfolio ↗</a></footer>
+<dialog id="viewer" aria-labelledby="caption">
+  <form method="dialog"><button type="submit" aria-label="Đóng trình xem">×</button></form>
+  <div id="media"></div>
+  <p id="caption"></p>
+</dialog>
+</body>
+</html>
