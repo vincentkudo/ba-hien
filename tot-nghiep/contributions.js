@@ -1,0 +1,115 @@
+const contributionForm = document.querySelector('#contribution-form');
+const uploadStatus = document.querySelector('#upload-status');
+const uploadQueue = document.querySelector('#upload-queue');
+const submitFiles = contributionForm.querySelector('[type="submit"]');
+const chosenFiles = contributionForm.elements.files;
+const maximumBatch = 12;
+let uploadLimits;
+let queued = [];
+
+function makeQueueItem(file) {
+  const item = document.createElement('li');
+  const name = document.createElement('span');
+  const state = document.createElement('span');
+  name.textContent = file.name;
+  state.textContent = 'Ready';
+  item.append(name, state);
+  uploadQueue.append(item);
+  return { file, state, sent: false };
+}
+
+chosenFiles.addEventListener('change', () => {
+  const selected = [...chosenFiles.files];
+  uploadQueue.replaceChildren();
+  queued = selected.slice(0, maximumBatch).map(makeQueueItem);
+  uploadStatus.textContent = selected.length > maximumBatch ? `Only the first ${maximumBatch} files were selected. Send the rest in a second batch.` : '';
+});
+
+function sendFile(entry, code, title) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', graduationApiUrl('uploads'));
+    xhr.timeout = 600_000;
+    xhr.setRequestHeader('Content-Type', 'application/octet-stream');
+    xhr.setRequestHeader('X-Upload-Code', code);
+    if (title) xhr.setRequestHeader('X-Media-Title', encodeURIComponent(title));
+
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable) entry.state.textContent = `Uploading ${Math.round(event.loaded / event.total * 100)}%`;
+    };
+    xhr.onload = () => {
+      if (xhr.status === 201) return resolve();
+      try { reject(new Error(JSON.parse(xhr.responseText).error || 'Upload failed.')); }
+      catch { reject(new Error('Upload failed.')); }
+    };
+    xhr.onerror = xhr.ontimeout = () => reject(new Error('Connection interrupted. Try this file again.'));
+    xhr.send(entry.file);
+  });
+}
+
+contributionForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const pending = queued.filter((entry) => !entry.sent);
+  if (!pending.length) {
+    uploadStatus.textContent = 'Choose files to submit.';
+    return;
+  }
+
+  submitFiles.disabled = true;
+  chosenFiles.disabled = true;
+  let failures = 0;
+  let success = 0;
+  const code = contributionForm.elements.code.value.trim();
+  const title = contributionForm.elements.caption.value.trim();
+  try {
+    for (const entry of pending) {
+      const isVideo = /\.(mp4|mov|webm)$/i.test(entry.file.name);
+      const limit = isVideo ? uploadLimits.videoLimit : uploadLimits.imageLimit;
+      if (entry.file.size > limit) {
+        entry.state.textContent = 'File exceeds the size limit';
+        failures++;
+        continue;
+      }
+      try {
+        entry.state.textContent = 'Starting upload';
+        if (isVideo || entry.file.size >= uploadLimits.partSize) {
+          entry.state.textContent = await sendChunkedFile(entry, code, title, isVideo ? 'video' : 'image');
+        } else {
+          await sendFile(entry, code, title);
+          entry.state.textContent = 'Ready for review';
+        }
+        entry.sent = true;
+        success++;
+      } catch (error) {
+        entry.state.textContent = error.message;
+        failures++;
+      }
+    }
+  } finally {
+    submitFiles.disabled = false;
+    chosenFiles.disabled = false;
+    uploadStatus.textContent = `${success} received.${failures ? ` ${failures} could not be uploaded.` : ''}`;
+    if (!failures) {
+      chosenFiles.value = '';
+      contributionForm.elements.code.value = '';
+    }
+  }
+});
+
+async function enableContributions() {
+  const url = graduationApiUrl('settings');
+  if (!url) return;
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error('Upload server unavailable');
+    uploadLimits = await response.json();
+    const mib = 1024 ** 2;
+    document.querySelector('#upload-limits').textContent =
+      `JPEG, PNG or WebP up to ${uploadLimits.imageLimit / mib} MB · MP4, MOV or WebM up to ${uploadLimits.videoLimit / mib} MB`;
+    contributionForm.hidden = false;
+    uploadStatus.textContent = '';
+  } catch {
+    uploadStatus.textContent = 'The upload server is temporarily unavailable. Please try again later.';
+  }
+}
+enableContributions();
