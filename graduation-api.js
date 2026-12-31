@@ -7,10 +7,10 @@ function graduationApiUrl(path) {
   return new URL('/api/graduation/v1/' + path, graduationBackendOrigin);
 }
 
-async function graduationMediaPage(collection, offset = 0) {
+async function graduationMediaPage(collection, offset = 0, { type = 'all', query = '' } = {}) {
   const url = graduationApiUrl('media');
   if (!url) return { items: [], nextOffset: null };
-  url.search = new URLSearchParams({ collection, offset });
+  url.search = new URLSearchParams({ collection, offset, type, q: query });
   const response = await fetch(url);
   if (!response.ok) throw new Error('The album service could not be reached.');
   const page = await response.json();

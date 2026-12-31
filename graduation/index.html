@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="../graduation/album.css">
 <script src="../graduation/album-data.js" defer></script>
 <script src="../graduation-api.js" defer></script>
-<script src="../graduation/album.js" defer></script>
+<script type="module" src="../graduation/album.js"></script>
 <script src="../graduation/chunk-upload.js" defer></script>
 <script src="../graduation/contributions.js" defer></script>
 </head>
@@ -23,6 +23,7 @@
   <a class="brand" href="../">Profile</a>
   <nav aria-label="Main navigation">
     <a href="#invitation">Invitation</a>
+    <a href="#contribute">Upload</a>
     <a href="#memories">Album</a>
     <a href="../">Portfolio <span aria-hidden="true">↗</span></a>
   </nav>
@@ -67,43 +68,48 @@
     </a>
   </section>
 
-  <section class="section memories" id="memories" aria-labelledby="gallery-title">
-    <div class="memories-heading">
-      <h2 id="gallery-title">Photos &amp; videos</h2>
-      <a class="album-link contribute-link" href="#contribute">Contribute <span aria-hidden="true">↓</span></a>
-    </div>
-    <div class="filters" aria-label="Filter album" hidden>
-      <button type="button" data-filter="all" aria-pressed="true">All</button>
-      <button type="button" data-filter="image" aria-pressed="false">Photos</button>
-      <button type="button" data-filter="video" aria-pressed="false">Videos</button>
-    </div>
-    <p class="empty" id="empty">Graduation photos and videos will appear here.</p>
-    <div id="gallery" class="gallery"></div>
-    <button class="album-button gallery-more" type="button" hidden>Load more</button>
-    <p class="gallery-status" role="status"></p>
-    <noscript><p>Enable JavaScript to view the album.</p></noscript>
-  </section>
-
   <section class="contributions" id="contribute" aria-labelledby="contributions-title">
     <div class="contribution-intro">
-      <h2 id="contributions-title">Contribute</h2>
-      <p>Help build the graduation album. Your contributions appear here after review.</p>
+      <h2 id="contributions-title">Upload photos &amp; videos</h2>
+      <p>Share your graduation photos and videos with everyone.</p>
     </div>
-    <p id="upload-status" class="gallery-status upload-status" role="status">Contributions will open when the upload server is connected.</p>
-    <form id="contribution-form" hidden>
+    <p id="upload-status" class="gallery-status upload-status" role="status"></p>
+    <form id="contribution-form">
       <div class="contribution-fields">
+        <label>Your name <input name="contributor" maxlength="60" required autocomplete="name" placeholder="Name shown in the album"></label>
         <label>Contribution code <input name="code" type="password" required autocomplete="off" minlength="8"></label>
-        <label>Caption <span>(optional)</span> <input name="caption" maxlength="100" placeholder="A moment from graduation day"></label>
+        <label class="caption-field">Caption <span>(optional)</span> <input name="caption" maxlength="100" placeholder="A moment from graduation day"></label>
       </div>
       <label class="upload-drop">
         <strong>Choose photos or videos</strong>
         <span id="upload-limits">JPEG, PNG, WebP, MP4, MOV or WebM</span>
         <input name="files" type="file" multiple accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm,.jpg,.jpeg,.png,.webp,.mp4,.mov,.webm">
       </label>
-      <label class="upload-consent"><input name="consent" type="checkbox" required> I’m happy for these files to appear in the public album after review.</label>
+      <label class="upload-consent"><input name="consent" type="checkbox" required> I agree that anyone can view and download these original files after they are published.</label>
       <ul id="upload-queue" class="upload-queue" aria-label="Selected files"></ul>
       <button class="album-button" type="submit">Submit files</button>
     </form>
+  </section>
+
+  <section class="section memories" id="memories" aria-labelledby="gallery-title">
+    <div class="memories-heading">
+      <h2 id="gallery-title">Photos &amp; videos</h2>
+      <label class="album-search">Search album <input id="album-search" type="search" maxlength="100" placeholder="Name or caption"></label>
+    </div>
+    <div class="filters" aria-label="Filter album" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="image" aria-pressed="false">Photos</button>
+      <button type="button" data-filter="video" aria-pressed="false">Videos</button>
+    </div>
+    <p class="empty" id="empty" hidden>No matching files.</p>
+    <div id="gallery" class="gallery"></div>
+    <nav class="gallery-pagination" aria-label="Album pages" hidden>
+      <button type="button" data-page="previous">← Previous</button>
+      <span id="gallery-page" aria-live="polite">Page 1</span>
+      <button type="button" data-page="next">Next →</button>
+    </nav>
+    <p class="gallery-status" role="status"></p>
+    <noscript><p>Enable JavaScript to view the album.</p></noscript>
   </section>
 </main>
 <footer class="bar wrap footer"><a href="../">Back to portfolio <span aria-hidden="true">↗</span></a></footer>
@@ -111,7 +117,8 @@
   <form method="dialog"><button type="submit" aria-label="Close media viewer">×</button></form>
   <div id="media"></div>
   <p id="caption"></p>
-  <a id="media-download" class="album-link" hidden>Download file</a>
+  <p id="media-contributor" class="media-contributor" hidden></p>
+  <a id="media-download" class="album-link">Download original <span aria-hidden="true">↓</span></a>
 </dialog>
 </body>
 </html>

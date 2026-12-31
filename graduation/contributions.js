@@ -3,6 +3,7 @@ const uploadStatus = document.querySelector('#upload-status');
 const uploadQueue = document.querySelector('#upload-queue');
 const submitFiles = contributionForm.querySelector('[type="submit"]');
 const chosenFiles = contributionForm.elements.files;
+const contributorField = contributionForm.elements.contributor;
 const maximumBatch = 12;
 let uploadLimits;
 let queued = [];
@@ -25,13 +26,16 @@ chosenFiles.addEventListener('change', () => {
   uploadStatus.textContent = selected.length > maximumBatch ? `Only the first ${maximumBatch} files were selected. Send the rest in a second batch.` : '';
 });
 
-function sendFile(entry, code, title) {
+contributorField.addEventListener('input', () => contributorField.setCustomValidity(''));
+
+function sendFile(entry, code, title, contributor) {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open('POST', graduationApiUrl('uploads'));
     xhr.timeout = 600_000;
     xhr.setRequestHeader('Content-Type', 'application/octet-stream');
     xhr.setRequestHeader('X-Upload-Code', code);
+    xhr.setRequestHeader('X-Contributor-Name', encodeURIComponent(contributor));
     if (title) xhr.setRequestHeader('X-Media-Title', encodeURIComponent(title));
 
     xhr.upload.onprogress = (event) => {
@@ -49,6 +53,12 @@ function sendFile(entry, code, title) {
 
 contributionForm.addEventListener('submit', async (event) => {
   event.preventDefault();
+  const contributor = contributorField.value.trim();
+  if (!contributor) {
+    contributorField.setCustomValidity('Enter your name.');
+    contributorField.reportValidity();
+    return;
+  }
   const pending = queued.filter((entry) => !entry.sent);
   if (!pending.length) {
     uploadStatus.textContent = 'Choose files to submit.';
@@ -56,6 +66,13 @@ contributionForm.addEventListener('submit', async (event) => {
   }
 
   submitFiles.disabled = true;
+  if (!uploadLimits) await enableContributions();
+  if (!uploadLimits) {
+    uploadStatus.textContent = 'Uploads are unavailable right now.';
+    submitFiles.disabled = false;
+    return;
+  }
+
   chosenFiles.disabled = true;
   let failures = 0;
   let success = 0;
@@ -73,9 +90,9 @@ contributionForm.addEventListener('submit', async (event) => {
       try {
         entry.state.textContent = 'Starting upload';
         if (isVideo || entry.file.size >= uploadLimits.partSize) {
-          entry.state.textContent = await sendChunkedFile(entry, code, title, isVideo ? 'video' : 'image');
+          entry.state.textContent = await sendChunkedFile(entry, code, title, isVideo ? 'video' : 'image', contributor);
         } else {
-          await sendFile(entry, code, title);
+          await sendFile(entry, code, title, contributor);
           entry.state.textContent = 'Ready for review';
         }
         entry.sent = true;
@@ -100,16 +117,15 @@ async function enableContributions() {
   const url = graduationApiUrl('settings');
   if (!url) return;
   try {
-    const response = await fetch(url);
+    const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
     if (!response.ok) throw new Error('Upload server unavailable');
     uploadLimits = await response.json();
     const mib = 1024 ** 2;
     document.querySelector('#upload-limits').textContent =
       `JPEG, PNG or WebP up to ${uploadLimits.imageLimit / mib} MB · MP4, MOV or WebM up to ${uploadLimits.videoLimit / mib} MB`;
-    contributionForm.hidden = false;
     uploadStatus.textContent = '';
   } catch {
-    uploadStatus.textContent = 'The upload server is temporarily unavailable. Please try again later.';
+    uploadLimits = undefined;
   }
 }
 enableContributions();
