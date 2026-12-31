@@ -4,36 +4,49 @@
   --muted: #4d5962;
   --line: #d6d8d4;
   --accent: #8e3f26;
+  --display: "Lora", Georgia, serif;
   background: var(--paper);
   color: var(--ink);
-  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-family: "Source Sans 3", system-ui, sans-serif;
 }
 .portfolio ::selection { color: #fff; background: #70432b; }
 .portfolio h1, .portfolio h2, .portfolio h3 {
   line-height: 1.22;
   letter-spacing: -.055em;
 }
-.portfolio h1 { font-size: clamp(2.4rem, 5.7vw, 5.35rem); line-height: 1.32; margin: .6rem 0 1rem; }
-.portfolio h2 { font-size: clamp(1.95rem, 4vw, 3.25rem); margin-bottom: 1.35rem; }
+.portfolio h1 { font: 500 clamp(2.55rem, 5.55vw, 5.3rem)/1.27 var(--display); letter-spacing: -.045em; margin: .45rem 0 .85rem; }
+.portfolio h2 { font: 600 clamp(2rem, 4vw, 3.2rem)/1.22 var(--display); letter-spacing: -.045em; margin-bottom: 1.35rem; }
 .portfolio h3 { font-size: clamp(1.8rem, 4vw, 3.35rem); margin-bottom: .6rem; }
 .portfolio .eyebrow {
-  font: 600 .75rem/1.6 "Be Vietnam Pro", system-ui, sans-serif;
+  font: 600 .75rem/1.6 "Source Sans 3", system-ui, sans-serif;
   text-transform: none;
   letter-spacing: .025em;
 }
-.portfolio .bar { min-height: 76px; gap: .75rem; }
+.portfolio .bar { min-height: 76px; gap: .75rem; border: 0; }
 .portfolio .contact { justify-content: flex-end; gap: .7rem 1.45rem; }
-.wordmark { font-size: 1rem; font-weight: 700; white-space: nowrap; letter-spacing: -.035em; }
+.wordmark { font-size: 1.11rem; font-weight: 700; white-space: nowrap; letter-spacing: -.035em; }
 .intro {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
   gap: clamp(2rem, 6vw, 6rem);
   align-items: center;
   padding: clamp(3rem, 6vw, 6rem) clamp(0rem, 3vw, 2.5rem);
-  background: radial-gradient(ellipse at 83% 52%, #ece0d480 0, transparent 42%);
+  margin-block: clamp(.9rem, 2.5vw, 2rem);
+  padding-inline: clamp(1.1rem, 4vw, 3.3rem);
+  border-radius: 1.4rem;
+  background: radial-gradient(ellipse at 92% 32%, #e9c7a56b, transparent 57%), linear-gradient(120deg, #faf6ed, #eee8df);
 }
 .role { margin-bottom: .35rem; }
-.intro-lede { max-width: 33rem; font-size: clamp(.98rem, 1.5vw, 1.16rem); line-height: 1.75; color: var(--muted); }
+.intro-lede {
+  max-width: 32rem;
+  font-size: clamp(1.05rem, 1.55vw, 1.26rem);
+  line-height: 1.58;
+  color: var(--muted);
+  text-align: justify;
+  text-justify: inter-word;
+  text-wrap: pretty;
+  hyphens: auto;
+}
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.3rem; margin-top: 1.5rem; }
 .button {
   display: inline-flex;
@@ -117,7 +130,7 @@
 @media (prefers-reduced-motion: reduce) {
   .portrait-deck, .portrait-stack img { transition: none; }
 }
-.work { padding-block: 1.75rem clamp(2rem, 5vw, 4rem); border-top: 1px solid var(--line); }
+.work { padding-block: clamp(1.25rem, 3vw, 2.4rem) clamp(2rem, 5vw, 4rem); }
 .case-study { overflow: hidden; border: 1px solid var(--line); border-radius: 1.2rem; background: #fffdf9; }
 .case-study + .case-study { margin-top: 1.5rem; }
 .cinema-feature {
@@ -173,7 +186,7 @@
 .school { margin-bottom: .45rem; font-weight: 600; line-height: 1.6; }
 .education-meta { line-height: 1.65; color: var(--muted); font-size: .9rem; }
 @media (max-width: 800px) {
-  .intro { padding-inline: 0; gap: 1.5rem; }
+  .intro { padding-inline: clamp(1.1rem, 4vw, 2rem); gap: 1.5rem; }
   .cinema-feature, .erp { grid-template-columns: 1fr; }
   .product-shot { transform: none; }
 }
@@ -182,7 +195,7 @@
   .portfolio .bar nav { gap: .55rem; font-size: .72rem; }
   .portfolio .contact { justify-content: flex-end; gap: .7rem 1.45rem; }
 .wordmark { font-size: .83rem; }
-  .intro { grid-template-columns: 1fr; gap: 2.3rem; padding-block: 2.75rem; }
+  .intro { grid-template-columns: 1fr; gap: 1.9rem; padding-block: 2rem; }
   .portrait { width: min(95%, 365px); }
   .tech-grid { grid-template-columns: 1fr; }
   .education { grid-template-columns: 1fr; gap: .95rem; }

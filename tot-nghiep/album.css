@@ -7,12 +7,13 @@
   --navy: #17263a;
   --peach: #f1be96;
   color: var(--ink);
-  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-family: "Source Sans 3", system-ui, sans-serif;
   background: var(--paper);
 }
-.album .bar { min-height: 74px; }
+.album .bar { min-height: 74px; border: 0; }
+.album .bar .brand { font-size: 1.11rem; letter-spacing: -.025em; }
 .album .eyebrow {
-  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-family: "Source Sans 3", system-ui, sans-serif;
   font-size: .74rem;
   letter-spacing: .095em;
 }
@@ -100,7 +101,7 @@
   transform: rotate(2deg);
 }
 .invitation-card img { position: relative; display: block; width: 100%; height: auto; border-radius: .3rem; }
-.memories { padding-block: clamp(2rem, 4.5vw, 4rem); }
+.memories { padding-block: clamp(1.15rem, 3vw, 2.5rem) clamp(2rem, 4.5vw, 4rem); border: 0; }
 .filters { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.5rem; }
 .filters[hidden] { display: none; }
 .filters button, #viewer button {
@@ -181,3 +182,87 @@
   .gallery { grid-template-columns: repeat(auto-fill, minmax(min(100%, 154px), 1fr)); }
 }
 .album [hidden] { display: none !important; }
+
+.memories-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .55rem 1rem;
+  margin-bottom: 1rem;
+}
+.memories-heading h2 { margin: 0; }
+.contribute-link { display: inline-flex; align-items: baseline; gap: .4rem; color: var(--accent); }
+.invitation-card { display: block; }
+.invitation-card img { transition: transform 190ms ease; }
+.invitation-card:hover img { transform: translateY(-.18rem); }
+.empty {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  min-height: 6.5rem;
+  border: 1px dashed #c6af9c;
+  border-radius: .95rem;
+  background: #f0e9df;
+}
+.empty::before {
+  display: block;
+  width: 2.65rem;
+  height: 2.05rem;
+  justify-self: center;
+  border: .12rem solid #9a634d;
+  border-radius: .4rem;
+  box-shadow: .23rem -.22rem 0 #ddc5af;
+  background:
+    radial-gradient(circle at 72% 32%, #b78263 .16rem, transparent .17rem),
+    linear-gradient(137deg, transparent 48%, #c08a6c 49% 72%, transparent 73%) bottom left / 49% 70% no-repeat,
+    linear-gradient(229deg, transparent 48%, #cf9a7e 49% 74%, transparent 75%) bottom right / 70% 86% no-repeat;
+  content: "";
+}
+.tile { border-radius: .85rem; box-shadow: 0 .28rem .85rem #27345113; }
+.tile-label { padding: .78rem .9rem; }
+.contributions {
+  display: grid;
+  grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+  gap: 1.15rem clamp(1rem, 4vw, 3rem);
+  align-items: start;
+  background: linear-gradient(115deg, #eee2d3, #fffaf2 60%);
+  border-color: #ded0bf;
+}
+.contributions .contribution-intro { grid-column: 1; }
+.contributions h3 { font-family: "Lora", Georgia, serif; font-weight: 600; line-height: 1.25; }
+.contributions .contribution-intro p { margin-bottom: 0; }
+.contributions form { margin-top: 0; grid-column: 2; grid-row: 1; }
+.contributions .upload-status {
+  grid-column: 2;
+  align-self: center;
+  margin: 0;
+  padding: .7rem .85rem;
+  border: 1px solid #ded2c5;
+  border-radius: .5rem;
+  background: #fffbf4;
+}
+.contributions .upload-status:empty { display: none; }
+.contributions:has(form:not([hidden])) .upload-status { grid-row: 2; }
+.upload-drop { border-width: 2px; border-color: #cbb4a0; background: #f7eee3; }
+.contribution-fields label { display: block; }
+.contribution-fields label span { color: var(--muted); }
+.contribution-fields input { display: block; width: 100%; margin-top: .35rem; }
+@media (min-width: 1050px) {
+  .gallery:has(.tile:nth-child(5)) > .tile:first-child { grid-column: span 2; }
+  .gallery:has(.tile:nth-child(5)) > .tile:first-child .thumbnail { aspect-ratio: 8.15 / 3; }
+}
+@media (max-width: 680px) {
+  .contributions { grid-template-columns: 1fr; }
+  .contributions form, .contributions .upload-status, .contributions:has(form:not([hidden])) .upload-status {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .contributions form { order: 1; }
+  .contributions .upload-status { order: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .invitation-card img { transition: none; }
+  .invitation-card:hover img { transform: none; }
+}
