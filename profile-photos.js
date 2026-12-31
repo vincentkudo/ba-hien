@@ -19,7 +19,6 @@ function nextPhoto() {
 }
 
 photoStack.addEventListener('click', nextPhoto);
-document.querySelector('.portrait-next').addEventListener('click', nextPhoto);
 showPhoto(activePhoto);
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
