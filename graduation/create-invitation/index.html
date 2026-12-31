@@ -10,16 +10,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../../site.css">
-<link rel="stylesheet" href="../../graduation/album.css">
 <link rel="stylesheet" href="../../graduation/invitation-editor.css">
 <script src="../../graduation/vendor/html-to-image.min.js" defer></script>
 <script src="../../graduation/invitation-editor.js" defer></script>
 </head>
-<body class="album">
+<body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar wrap">
-  <a class="brand" href="../../">Profile</a>
-  <nav aria-label="Main navigation"><a href="../../graduation#invitation">← Graduation</a></nav>
+  <a class="wordmark" href="../../">Profile</a>
+  <nav aria-label="Main navigation"><a class="nav-highlight" href="../../graduation#invitation">← Graduation</a></nav>
 </header>
 <main id="main" class="wrap editor-page">
   <header class="editor-heading">
@@ -31,8 +30,8 @@
     <section class="editor-controls" aria-label="Personalize the invitation">
       <form id="invitation-form">
         <label for="guest">Guest name</label>
-        <input id="guest" name="guest" maxlength="60" placeholder="Enter a name" autocomplete="off" required>
-        <button class="album-button" type="submit">Download PNG <span aria-hidden="true">↓</span></button>
+        <input class="text-input" id="guest" name="guest" maxlength="60" placeholder="Enter a name" autocomplete="off" required>
+        <button class="button" type="submit">Download PNG <span aria-hidden="true">↓</span></button>
       </form>
       <p id="invitation-status" role="status"></p>
     </section>
@@ -40,7 +39,7 @@
     <div class="editor-preview">
       <div class="invitation-render">
         <article class="personal-card" lang="vi">
-          <p class="school-identity"><img src="../../assets/graduation-school-logo.png" width="150" height="182" alt="">Trường Đại học Công nghệ Kỹ thuật TP. Hồ Chí Minh</p>
+          <p class="school-identity"><img src="../../assets/graduation-school-logo.png" width="150" height="182" alt=""><span>Trường Đại học Công nghệ Kỹ thuật <span class="keep-together">TP. Hồ Chí Minh</span></span></p>
           <p class="guest-invite" id="guest-invite" aria-live="polite">Trân trọng kính mời <strong>mọi người</strong> đến chung vui nhân dịp tốt nghiệp.</p>
           <h2 lang="en">Graduation Ceremony</h2>
           <p class="graduate-name">Bá Hiền</p>
