@@ -8,6 +8,7 @@ const viewer = document.querySelector('#viewer');
 const media = document.querySelector('#media');
 const caption = document.querySelector('#caption');
 const contributor = document.querySelector('#media-contributor');
+const playbackStatus = document.querySelector('#media-playback-status');
 const download = document.querySelector('#media-download');
 const pagination = document.querySelector('.gallery-pagination');
 const pageNumber = document.querySelector('#gallery-page');
@@ -15,7 +16,7 @@ const previous = pagination.querySelector('[data-page="previous"]');
 const next = pagination.querySelector('[data-page="next"]');
 const status = document.querySelector('#memories .gallery-status');
 const pageSize = 12;
-const curated = graduationMedia.filter((item) => ['image', 'video'].includes(item.type) && item.src && item.title);
+const curated = graduationMedia.filter((item) => ['image', 'video', 'audio'].includes(item.type) && item.src && item.title);
 const samples = curated.filter((item) => item.sample);
 const published = curated.filter((item) => !item.sample);
 let publishedSeen = published.length > 0;
@@ -42,14 +43,33 @@ function setDownload(link, item) {
 
 function openMedia(item) {
   const element = item.type === 'image'
-    ? createImage(item.src, item.alt || item.title)
-    : document.createElement('video');
+    ? createImage(item.preview || item.src, item.alt || item.title)
+    : document.createElement(item.type);
 
-  if (item.type === 'video') {
+  playbackStatus.hidden = true;
+  if (item.type !== 'image') {
     element.controls = true;
-    element.playsInline = true;
-    element.src = item.src;
-    if (item.poster) element.poster = item.poster;
+    if (item.type === 'video') {
+      element.playsInline = true;
+      if (item.poster) element.poster = item.poster;
+    }
+    let usingPreview = false;
+    function useCompatiblePreview() {
+      usingPreview = true;
+      element.src = item.preview;
+      playbackStatus.textContent = 'Playing a short preview. Download the original for the full recording.';
+      playbackStatus.hidden = false;
+    }
+    element.addEventListener('error', () => {
+      if (item.preview && !usingPreview) {
+        useCompatiblePreview();
+      } else {
+        playbackStatus.textContent = 'This recording cannot be played in your browser. You can download the original.';
+        playbackStatus.hidden = false;
+      }
+    });
+    if (item.preview && item.mime && !element.canPlayType(item.mime)) useCompatiblePreview();
+    else element.src = item.src;
   }
 
   caption.textContent = item.title;
@@ -66,14 +86,16 @@ function createTile(item) {
   const thumbnail = document.createElement('button');
   thumbnail.className = 'thumbnail';
   thumbnail.type = 'button';
-  thumbnail.setAttribute('aria-label', (item.type === 'video' ? 'Play video: ' : 'View photo: ') + item.title);
+  const action = { image: 'View photo: ', video: 'Play video: ', audio: 'Play audio: ' }[item.type];
+  thumbnail.setAttribute('aria-label', action + item.title);
   const preview = item.poster || (item.type === 'image' ? item.src : undefined);
   if (preview) {
     const image = createImage(preview, '');
     image.loading = 'lazy';
     thumbnail.append(image);
   }
-  if (item.type === 'video') {
+  if (item.type === 'audio') thumbnail.classList.add('audio-thumbnail');
+  if (item.type !== 'image') {
     const play = document.createElement('span');
     play.className = 'play';
     play.setAttribute('aria-hidden', 'true');

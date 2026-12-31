@@ -70,8 +70,8 @@
 
   <section class="contributions" id="contribute" aria-labelledby="contributions-title">
     <div class="contribution-intro">
-      <h2 id="contributions-title">Upload photos &amp; videos</h2>
-      <p>Share your graduation photos and videos with everyone.</p>
+      <h2 id="contributions-title">Upload memories</h2>
+      <p>Share your graduation photos, videos, and audio recordings.</p>
     </div>
     <p id="upload-status" class="gallery-status upload-status" role="status"></p>
     <form id="contribution-form">
@@ -81,9 +81,12 @@
         <label class="caption-field">Caption <span>(optional)</span> <input name="caption" maxlength="100" placeholder="A moment from graduation day"></label>
       </div>
       <label class="upload-drop">
-        <strong>Choose photos or videos</strong>
-        <span id="upload-limits">JPEG, PNG, WebP, MP4, MOV or WebM</span>
-        <input name="files" type="file" multiple accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm,.jpg,.jpeg,.png,.webp,.mp4,.mov,.webm">
+        <strong>Choose photos, videos, or audio</strong>
+        <span>Photos: JPG, PNG, WebP, GIF, AVIF, HEIC, HEIF, TIFF</span>
+        <span>Video: MP4, MOV, WebM, M4V, MKV, AVI, MPEG, 3GP, MTS</span>
+        <span>Audio: MP3, M4A, WAV, FLAC, OGG, Opus, AAC</span>
+        <span id="upload-limits" hidden></span>
+        <input name="files" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.gif,.avif,.heic,.heif,.tif,.tiff,.mp4,.mov,.webm,.m4v,.mkv,.avi,.mpg,.mpeg,.3gp,.mts,.m2ts,.ts,.mp3,.m4a,.wav,.flac,.ogg,.oga,.opus,.aac">
       </label>
       <label class="upload-consent"><input name="consent" type="checkbox" required> I agree that anyone can view and download these original files after they are published.</label>
       <ul id="upload-queue" class="upload-queue" aria-label="Selected files"></ul>
@@ -93,13 +96,14 @@
 
   <section class="section memories" id="memories" aria-labelledby="gallery-title">
     <div class="memories-heading">
-      <h2 id="gallery-title">Photos &amp; videos</h2>
+      <h2 id="gallery-title">Photos, videos &amp; audio</h2>
       <label class="album-search">Search album <input id="album-search" type="search" maxlength="100" placeholder="Name or caption"></label>
     </div>
     <div class="filters" aria-label="Filter album" hidden>
       <button type="button" data-filter="all" aria-pressed="true">All</button>
       <button type="button" data-filter="image" aria-pressed="false">Photos</button>
       <button type="button" data-filter="video" aria-pressed="false">Videos</button>
+      <button type="button" data-filter="audio" aria-pressed="false">Audio</button>
     </div>
     <p class="empty" id="empty" hidden>No matching files.</p>
     <div id="gallery" class="gallery"></div>
@@ -118,6 +122,7 @@
   <div id="media"></div>
   <p id="caption"></p>
   <p id="media-contributor" class="media-contributor" hidden></p>
+  <p id="media-playback-status" class="media-contributor" role="status" hidden></p>
   <a id="media-download" class="album-link">Download original <span aria-hidden="true">↓</span></a>
 </dialog>
 </body>
