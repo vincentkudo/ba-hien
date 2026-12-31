@@ -30,6 +30,7 @@
   gap: clamp(2rem, 6vw, 6rem);
   align-items: center;
   padding: clamp(3rem, 6vw, 6rem) clamp(0rem, 3vw, 2.5rem);
+  background: radial-gradient(ellipse at 83% 52%, #ece0d480 0, transparent 42%);
 }
 .role { margin-bottom: .35rem; }
 .intro-lede { max-width: 33rem; font-size: clamp(.98rem, 1.5vw, 1.16rem); line-height: 1.75; color: var(--muted); }
@@ -168,6 +169,7 @@
   border-radius: 1.2rem;
 }
 .education h2 { margin-bottom: 0; }
+.education .text-link { display: inline-block; padding: .55rem .75rem; border: 1px solid #c9b7a8; border-radius: .45rem; text-decoration: none; }
 .school { margin-bottom: .45rem; font-weight: 600; line-height: 1.6; }
 .education-meta { line-height: 1.65; color: var(--muted); font-size: .9rem; }
 @media (max-width: 800px) {
