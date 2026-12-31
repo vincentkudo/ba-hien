@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin sign in — Graduation</title>
+<link rel="canonical" href="https://dangbahien.vercel.app/graduation/admin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../graduation/admin.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar wrap">
+  <a class="wordmark" href="../../">Profile</a>
+  <nav aria-label="Main navigation">
+    <a class="nav-highlight" href="../../graduation">← Graduation</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap admin-page">
+  <section class="admin-layout" aria-labelledby="admin-title">
+    <div class="admin-panel">
+      <p class="eyebrow">Graduation album</p>
+      <h1 id="admin-title">Admin sign in</h1>
+      <div class="admin-fields">
+        <label for="admin-username">Username</label>
+        <input class="text-input" id="admin-username" maxlength="32" autocomplete="off" placeholder="Enter your username">
+        <label for="admin-password">Password</label>
+        <input class="text-input" id="admin-password" type="password" maxlength="256" autocomplete="off" placeholder="Enter your password">
+        <button class="button" type="button" disabled aria-describedby="admin-status">Sign in</button>
+      </div>
+      <p id="admin-status" class="admin-status">Sign-in will be available once the album server is connected.</p>
+    </div>
+    <figure class="admin-cover">
+      <img src="../../assets/graduation-cover.jpg" width="1200" height="800" alt="">
+    </figure>
+  </section>
+</main>
+</body>
+</html>
