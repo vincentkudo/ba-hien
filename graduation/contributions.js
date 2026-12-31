@@ -35,15 +35,13 @@ function mediaKind(file) {
   return null;
 }
 
-async function requestUploadToken(code) {
+async function requestUploadToken() {
   const response = await fetch(graduationApiUrl('contribution-token'), {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ code }),
     signal: AbortSignal.timeout(8000),
   });
   const body = await response.json().catch(() => ({}));
-  if (!response.ok || !body.accessToken) throw new Error(body.error || 'Could not sign in for upload.');
+  if (!response.ok || !body.accessToken) throw new Error(body.error || 'Could not start the upload.');
   return body.accessToken;
 }
 
@@ -96,10 +94,9 @@ contributionForm.addEventListener('submit', async (event) => {
   let failures = 0;
   let success = 0;
   let signInError = '';
-  const code = contributionForm.elements.code.value.trim();
   const title = contributionForm.elements.caption.value.trim();
   try {
-    const token = await requestUploadToken(code);
+    const token = await requestUploadToken();
     for (const entry of pending) {
       const kind = mediaKind(entry.file);
       if (!kind) {
@@ -136,7 +133,6 @@ contributionForm.addEventListener('submit', async (event) => {
     uploadStatus.textContent = signInError || `${success} received.${failures ? ` ${failures} could not be uploaded.` : ''}`;
     if (!failures && !signInError) {
       chosenFiles.value = '';
-      contributionForm.elements.code.value = '';
     }
   }
 });

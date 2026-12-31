@@ -77,7 +77,6 @@
     <form id="contribution-form" method="post">
       <div class="contribution-fields">
         <label>Your name <input name="contributor" maxlength="60" required autocomplete="name" placeholder="Name shown in the album"></label>
-        <label>Contribution code <input name="code" type="password" required autocomplete="off" minlength="8"></label>
         <label class="caption-field">Caption <span>(optional)</span> <input name="caption" maxlength="100" placeholder="A moment from graduation day"></label>
       </div>
       <label class="upload-drop">
@@ -85,7 +84,7 @@
         <span id="upload-limits" hidden></span>
         <input name="files" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.gif,.avif,.heic,.heif,.tif,.tiff,.mp4,.mov,.webm,.m4v,.mkv,.avi,.mpg,.mpeg,.3gp,.mts,.m2ts,.ts,.mp3,.m4a,.wav,.flac,.ogg,.oga,.opus,.aac">
       </label>
-      <label class="upload-consent"><input name="consent" type="checkbox" required> I agree that anyone can view and download these original files after they are published.</label>
+      <p class="upload-consent">By submitting, you agree that anyone can view and download the original files after they are published.</p>
       <ul id="upload-queue" class="upload-queue" aria-label="Selected files"></ul>
       <button class="album-button" type="submit">Submit files</button>
     </form>
