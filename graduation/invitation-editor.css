@@ -1,18 +1,50 @@
+.editor-page { padding-block: clamp(1.3rem, 4vw, 3rem) clamp(2.5rem, 6vw, 5rem); }
+.editor-heading { padding-block: .2rem 1.4rem; }
+.editor-heading h1 { font-size: clamp(2.4rem, 5.2vw, 4.4rem); margin-bottom: .45rem; }
+.editor-heading p { max-width: 34rem; color: var(--muted); font-size: clamp(1.02rem, 2vw, 1.15rem); margin: 0; }
 .invitation-editor {
   display: grid;
-  grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr);
+  grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr);
   align-items: start;
-  gap: clamp(1.4rem, 5vw, 4rem);
-  padding-block: clamp(2rem, 6vw, 5rem);
+  gap: clamp(1rem, 3vw, 2rem);
 }
-.invitation-editor h1 { font-size: clamp(2.4rem, 4.8vw, 4.15rem); margin-bottom: .8rem; }
-.invitation-editor section p { color: var(--muted); line-height: 1.6; }
-#invitation-form { display: grid; gap: .55rem; max-width: 25rem; }
-#invitation-form label { font-weight: 600; font-size: .87rem; }
-#invitation-form input { min-width: 0; border: 1px solid #c9bfb0; border-radius: .55rem; padding: .7rem; font: inherit; }
-#invitation-form button { justify-self: start; margin-top: .35rem; border: 0; cursor: pointer; }
+.editor-controls {
+  padding: clamp(1.05rem, 3vw, 1.65rem);
+  border-radius: .85rem;
+  background: #ede3d7;
+}
+#invitation-form { display: grid; gap: .65rem; }
+#invitation-form label { font-weight: 700; }
+#invitation-form input {
+  min-width: 0;
+  min-height: 2.85rem;
+  border: 1px solid #c9bfb0;
+  border-radius: .55rem;
+  padding: .6rem .75rem;
+  background: #fffdf8;
+  color: var(--ink);
+  font: inherit;
+}
+#invitation-form button {
+  justify-content: space-between;
+  min-height: 2.75rem;
+  width: 100%;
+  margin-top: .3rem;
+  border: 0;
+  cursor: pointer;
+}
 #invitation-form button:disabled { cursor: wait; opacity: .65; }
-#invitation-status { margin-top: .8rem; }
+#invitation-status { margin: .8rem 0 0; color: var(--muted); }
+#invitation-status:empty { display: none; }
+.editor-preview {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: clamp(.8rem, 3.7vw, 2.7rem);
+  border-radius: 1.05rem;
+  background: radial-gradient(ellipse at 72% 20%, #324c68, transparent 70%), #142235;
+}
+.editor-preview .invitation-render { box-shadow: 0 .5rem 0 #0e1623, 0 1rem 2.1rem #060b16a1; }
 .invitation-render { container-type: inline-size; width: 100%; max-width: 680px; }
 .invitation-render.export-copy { position: fixed; left: -10000px; top: 0; width: 680px; }
 .personal-card {
@@ -52,21 +84,6 @@
 .invitation-qr { display: block; width: 16cqw; height: auto; margin: 0 auto 1.15cqw; }
 .event-contact { margin-bottom: 0; }
 @media (max-width: 760px) {
-  .invitation-editor { grid-template-columns: 1fr; }
-}
-
-.invitation-editor { align-items: center; }
-.editor-controls {
-  padding: clamp(1.1rem, 3vw, 2rem);
-  border: 1px solid #ded1c2;
-  border-radius: 1rem;
-  background: linear-gradient(145deg, #fffaf2, #f0e7dc);
-}
-.invitation-editor h1 { font-size: clamp(2.15rem, 4vw, 3.55rem); }
-.invitation-editor > .invitation-render {
-  padding: clamp(.32rem, 1vw, .7rem);
-  border: 1px solid #d3c2ae;
-  border-radius: .65rem;
-  background: #fffbf3;
-  box-shadow: 0 .35rem 0 #d9c8b2, 0 1rem 2rem #352b2520;
+  .invitation-editor { grid-template-columns: minmax(0, 1fr); }
+  .editor-heading { padding-bottom: 1rem; }
 }
