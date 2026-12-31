@@ -9,7 +9,7 @@
   --section-gap: clamp(3.5rem, 7vw, 6.5rem);
   background: linear-gradient(155deg, #eee8db, transparent 36rem), var(--paper);
   color: var(--ink);
-  font: 400 clamp(1.0625rem, 1.38vw, 1.1875rem)/1.6 var(--body);
+  font: 400 clamp(1rem, .9rem + .25vw, 1.125rem)/1.6 var(--body);
 }
 .portfolio ::selection { color: #fff; background: #496457; }
 .portfolio h1, .portfolio h2, .portfolio h3 {
@@ -61,7 +61,6 @@
 .intro-lede {
   max-width: 34rem;
   color: var(--muted);
-  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
   line-height: 1.55;
   text-align: justify;
   text-justify: inter-word;
