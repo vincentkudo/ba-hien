@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Đặng Bá Hiền’s graduation invitation, photos, and videos. HCMUTE, January 9, 2027.">
 <title>Graduation — Đặng Bá Hiền</title>
+<link rel="canonical" href="https://dangbahien.vercel.app/graduation">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../site.css">
-<link rel="stylesheet" href="../tot-nghiep/album.css">
-<script src="../tot-nghiep/album-data.js" defer></script>
+<link rel="stylesheet" href="../graduation/album.css">
+<script src="../graduation/album-data.js" defer></script>
 <script src="../graduation-api.js" defer></script>
-<script src="../tot-nghiep/album.js" defer></script>
-<script src="../tot-nghiep/chunk-upload.js" defer></script>
-<script src="../tot-nghiep/contributions.js" defer></script>
+<script src="../graduation/album.js" defer></script>
+<script src="../graduation/chunk-upload.js" defer></script>
+<script src="../graduation/contributions.js" defer></script>
 </head>
 <body class="album">
 <a class="skip" href="#main">Skip to content</a>
@@ -61,7 +62,7 @@
         <a class="album-link" href="https://www.google.com/maps/search/?api=1&amp;query=HCMUTE%2C%201%20Vo%20Van%20Ngan%2C%20Thu%20Duc">Directions <span aria-hidden="true">↗</span></a>
       </div>
     </header>
-    <a class="invitation-card" href="../tot-nghiep/create-invitation.html" aria-label="Create a personalized invitation">
+    <a class="invitation-card" href="../graduation/create-invitation" aria-label="Create a personalized invitation">
       <img src="../assets/graduation-invitation-preview.webp" alt="Graduation invitation from Đặng Bá Hiền to everyone" width="816" height="741" loading="lazy" decoding="async">
     </a>
   </section>
@@ -80,28 +81,29 @@
     <div id="gallery" class="gallery"></div>
     <button class="album-button gallery-more" type="button" hidden>Load more</button>
     <p class="gallery-status" role="status"></p>
-    <section class="contributions" id="contribute" aria-labelledby="contributions-title">
-      <div class="contribution-intro">
-        <h3 id="contributions-title">Share your photos &amp; videos</h3>
-        <p>Help build the graduation album. Your contributions appear here after review.</p>
-      </div>
-      <p id="upload-status" class="gallery-status upload-status" role="status">Contributions will open when the upload server is connected.</p>
-      <form id="contribution-form" hidden>
-        <div class="contribution-fields">
-          <label>Contribution code <input name="code" type="password" required autocomplete="off" minlength="8"></label>
-          <label>Caption <span>(optional)</span> <input name="caption" maxlength="100" placeholder="A moment from graduation day"></label>
-        </div>
-        <label class="upload-drop">
-          <strong>Choose photos or videos</strong>
-          <span id="upload-limits">JPEG, PNG, WebP, MP4, MOV or WebM</span>
-          <input name="files" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.mp4,.mov,.webm">
-        </label>
-        <label class="upload-consent"><input name="consent" type="checkbox" required> I’m happy for these files to appear in the public album after review.</label>
-        <ul id="upload-queue" class="upload-queue" aria-label="Selected files"></ul>
-        <button class="album-button" type="submit">Submit files</button>
-      </form>
-    </section>
     <noscript><p>Enable JavaScript to view the album.</p></noscript>
+  </section>
+
+  <section class="contributions" id="contribute" aria-labelledby="contributions-title">
+    <div class="contribution-intro">
+      <h2 id="contributions-title">Contribute</h2>
+      <p>Help build the graduation album. Your contributions appear here after review.</p>
+    </div>
+    <p id="upload-status" class="gallery-status upload-status" role="status">Contributions will open when the upload server is connected.</p>
+    <form id="contribution-form" hidden>
+      <div class="contribution-fields">
+        <label>Contribution code <input name="code" type="password" required autocomplete="off" minlength="8"></label>
+        <label>Caption <span>(optional)</span> <input name="caption" maxlength="100" placeholder="A moment from graduation day"></label>
+      </div>
+      <label class="upload-drop">
+        <strong>Choose photos or videos</strong>
+        <span id="upload-limits">JPEG, PNG, WebP, MP4, MOV or WebM</span>
+        <input name="files" type="file" multiple accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm,.jpg,.jpeg,.png,.webp,.mp4,.mov,.webm">
+      </label>
+      <label class="upload-consent"><input name="consent" type="checkbox" required> I’m happy for these files to appear in the public album after review.</label>
+      <ul id="upload-queue" class="upload-queue" aria-label="Selected files"></ul>
+      <button class="album-button" type="submit">Submit files</button>
+    </form>
   </section>
 </main>
 <footer class="bar wrap footer"><a href="../">Back to portfolio <span aria-hidden="true">↗</span></a></footer>

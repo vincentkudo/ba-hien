@@ -14,8 +14,14 @@
   line-height: 1.22;
   letter-spacing: -.055em;
 }
-.portfolio h1 { font: 500 clamp(2.55rem, 5.55vw, 5.3rem)/1.27 var(--display); letter-spacing: -.045em; margin: .45rem 0 .85rem; }
-.portfolio h2 { font: 600 clamp(2rem, 4vw, 3.2rem)/1.22 var(--display); letter-spacing: -.045em; margin-bottom: 1.35rem; }
+.portfolio h1, .portfolio h2 {
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: 1.27;
+}
+.portfolio h1 { font-size: clamp(2.55rem, 5.55vw, 5.3rem); margin: .45rem 0 .85rem; }
+.portfolio h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 1.35rem; }
 .portfolio h3 { font-size: clamp(1.8rem, 4vw, 3.35rem); margin-bottom: .6rem; }
 .portfolio .eyebrow {
   font: 600 .75rem/1.6 "Source Sans 3", system-ui, sans-serif;
@@ -130,7 +136,7 @@
 @media (prefers-reduced-motion: reduce) {
   .portrait-deck, .portrait-stack img { transition: none; }
 }
-.work { padding-block: clamp(1.25rem, 3vw, 2.4rem) clamp(2rem, 5vw, 4rem); }
+.work { padding-block: clamp(1.5rem, 3.5vw, 3rem) clamp(2rem, 5vw, 4rem); }
 .case-study { overflow: hidden; border: 1px solid var(--line); border-radius: 1.2rem; background: #fffdf9; }
 .case-study + .case-study { margin-top: 1.5rem; }
 .cinema-feature {
@@ -178,7 +184,7 @@
   gap: clamp(1.1rem, 4vw, 3rem);
   margin-bottom: 3rem;
   padding: clamp(1.3rem, 4vw, 3rem);
-  background: #ede9e2;
+  background: #f0e6d8;
   border-radius: 1.2rem;
 }
 .education h2 { margin-bottom: 0; }
@@ -234,9 +240,25 @@
 .chat-flow li:nth-child(2) { margin-left: .75rem; background: #e4dff5; }
 .chat-flow li:nth-child(3) { margin-left: 1.5rem; background: #dcd4f0; }
 .chat-flow span { color: #4f4860; font-size: .73rem; }
-.experience { margin-bottom: clamp(2rem, 5vw, 4rem); }
+.experience {
+  margin-bottom: clamp(1.6rem, 3.5vw, 3rem);
+  padding: clamp(1.3rem, 4vw, 3rem);
+  border-radius: 1.2rem;
+  background: #e9edf0;
+}
+.experience .erp { padding: 0; background: transparent; border: 0; border-radius: 0; }
+.experience .tech-grid > div { background: #fafafa; border-color: #e0e4e7; }
 @media (max-width: 800px) { .social-feature { grid-template-columns: 1fr; } }
 @media (max-width: 540px) {
   .portfolio > .bar:first-of-type { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: .8rem; }
   .portfolio .bar nav { row-gap: .45rem; column-gap: .8rem; }
+}
+
+@media (max-width: 540px) {
+  .portfolio .bar nav a, .portfolio .intro .actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  .portfolio .bar { padding-block: .55rem; }
 }

@@ -71,7 +71,10 @@
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
   align-items: center;
   gap: clamp(1.3rem, 5vw, 4.75rem);
-  padding-bottom: clamp(2.4rem, 6vw, 5.5rem);
+  padding: clamp(1.3rem, 4vw, 3.4rem);
+  margin-bottom: clamp(1.4rem, 4vw, 3rem);
+  border-radius: 1.2rem;
+  background: #f0e6d8;
 }
 .invitation-heading p { line-height: 1.65; color: var(--muted); }
 .event-details { display: grid; gap: .85rem; margin: 1.3rem 0; }
@@ -101,7 +104,13 @@
   transform: rotate(2deg);
 }
 .invitation-card img { position: relative; display: block; width: 100%; height: auto; border-radius: .3rem; }
-.memories { padding-block: clamp(1.15rem, 3vw, 2.5rem) clamp(2rem, 4.5vw, 4rem); border: 0; }
+.memories {
+  margin-bottom: clamp(1.4rem, 4vw, 3rem);
+  padding: clamp(1.3rem, 4vw, 3.4rem);
+  border: 0;
+  border-radius: 1.2rem;
+  background: #fffdf8;
+}
 .filters { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.5rem; }
 .filters[hidden] { display: none; }
 .filters button, #viewer button {
@@ -146,13 +155,13 @@
 .gallery-status { margin-block: .6rem 0; color: var(--muted); font-size: .89rem; line-height: 1.5; }
 .gallery-status:empty { display: none; }
 .contributions {
-  margin-top: clamp(1.7rem, 5vw, 3.2rem);
-  padding: clamp(1.1rem, 4vw, 2.5rem);
+  margin-bottom: clamp(1.7rem, 5vw, 3.2rem);
+  padding: clamp(1.3rem, 4vw, 3.4rem);
   background: #fffaf2;
   border: 1px solid #ded4c5;
   border-radius: 1rem;
 }
-.contributions h3 { font-size: clamp(1.15rem, 2.6vw, 1.75rem); margin-bottom: .55rem; }
+.contributions h2 { margin-bottom: .55rem; }
 .contributions p { color: var(--muted); }
 .contributions form { margin-top: 1.4rem; }
 .contribution-fields { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
@@ -227,11 +236,11 @@
   grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
   gap: 1.15rem clamp(1rem, 4vw, 3rem);
   align-items: start;
-  background: linear-gradient(115deg, #eee2d3, #fffaf2 60%);
-  border-color: #ded0bf;
+  background: linear-gradient(120deg, #e6ebef, #f4f6f6 80%);
+  border: 0;
 }
 .contributions .contribution-intro { grid-column: 1; }
-.contributions h3 { font-family: "Lora", Georgia, serif; font-weight: 600; line-height: 1.25; }
+
 .contributions .contribution-intro p { margin-bottom: 0; }
 .contributions form { margin-top: 0; grid-column: 2; grid-row: 1; }
 .contributions .upload-status {
@@ -265,4 +274,30 @@
 @media (prefers-reduced-motion: reduce) {
   .invitation-card img { transition: none; }
   .invitation-card:hover img { transform: none; }
+}
+
+.upload-drop input::file-selector-button {
+  min-height: 2.75rem;
+  margin-inline-end: .55rem;
+  padding: .35rem .75rem;
+  border: 0;
+  border-radius: .4rem;
+  background: var(--navy);
+  color: #fff5e9;
+  font: inherit;
+  cursor: pointer;
+}
+@media (max-width: 680px) {
+  .album .bar nav a, .album-actions a, .contribute-link, .filters button, #viewer button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  .upload-drop input, .contribution-fields input { font-size: 1rem; }
+  .contribution-fields input, .contributions button { min-height: 2.75rem; }
+  .contributions button[type="submit"] { justify-content: center; width: 100%; }
+  .upload-queue li { grid-template-columns: 1fr; gap: .2rem; }
+  .upload-consent { align-items: center; min-height: 2.75rem; }
+  .gallery { grid-template-columns: repeat(auto-fill, minmax(min(100%, 142px), 1fr)); gap: .75rem; }
+  .album .bar nav { gap: .65rem; }
 }

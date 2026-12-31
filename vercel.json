@@ -1,12 +1,13 @@
 {
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/tot-nghiep", "destination": "/graduation", "permanent": true },
+    { "source": "/tot-nghiep/create-invitation.html", "destination": "/graduation/create-invitation", "permanent": true },
+    { "source": "/graduation/create-invitation.html", "destination": "/graduation/create-invitation", "permanent": true },
+    { "source": "/tot-nghiep/:path*", "destination": "/graduation/:path*", "permanent": true }
+  ],
   "rewrites": [
-    {
-      "source": "/graduation",
-      "destination": "/tot-nghiep/index.html"
-    },
-    {
-      "source": "/graduation/",
-      "destination": "/tot-nghiep/index.html"
-    }
+    { "source": "/graduation", "destination": "/graduation/index.html" },
+    { "source": "/graduation/create-invitation", "destination": "/graduation/create-invitation/index.html" }
   ]
 }
