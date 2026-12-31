@@ -7,7 +7,7 @@
 <title>Graduation — Đặng Bá Hiền</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Lora:wght@500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="../tot-nghiep/album.css">
 <script src="../tot-nghiep/album-data.js" defer></script>
@@ -67,7 +67,10 @@
   </section>
 
   <section class="section memories" id="memories" aria-labelledby="gallery-title">
-    <h2 id="gallery-title">Photos &amp; videos</h2>
+    <div class="memories-heading">
+      <h2 id="gallery-title">Photos &amp; videos</h2>
+      <a class="album-link contribute-link" href="#contribute">Contribute <span aria-hidden="true">↓</span></a>
+    </div>
     <div class="filters" aria-label="Filter album" hidden>
       <button type="button" data-filter="all" aria-pressed="true">All</button>
       <button type="button" data-filter="image" aria-pressed="false">Photos</button>
@@ -77,12 +80,12 @@
     <div id="gallery" class="gallery"></div>
     <button class="album-button gallery-more" type="button" hidden>Load more</button>
     <p class="gallery-status" role="status"></p>
-    <section class="contributions" aria-labelledby="contributions-title">
-      <div>
+    <section class="contributions" id="contribute" aria-labelledby="contributions-title">
+      <div class="contribution-intro">
         <h3 id="contributions-title">Share your photos &amp; videos</h3>
         <p>Help build the graduation album. Your contributions appear here after review.</p>
       </div>
-      <p id="upload-status" class="gallery-status" role="status">Contributions will open when the upload server is connected.</p>
+      <p id="upload-status" class="gallery-status upload-status" role="status">Contributions will open when the upload server is connected.</p>
       <form id="contribution-form" hidden>
         <div class="contribution-fields">
           <label>Contribution code <input name="code" type="password" required autocomplete="off" minlength="8"></label>
