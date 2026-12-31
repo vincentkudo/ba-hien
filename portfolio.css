@@ -362,9 +362,6 @@
 }
 .work-card-grid strong { color: var(--ink); font-weight: 650; }
 
-.dms-workflows { padding: var(--inset); background: #ebede6; }
-.dms-workflows h3 { margin-bottom: .6em; }
-
 .education { margin-bottom: clamp(2rem, 5vw, 4rem); }
 .education-panel {
   grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
