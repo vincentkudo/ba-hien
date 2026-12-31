@@ -1,10 +1,11 @@
 .album {
-  --paper: #171624;
+  --paper: #101c2c;
   --ink: #f8f4ec;
   --muted: #cec8da;
-  --line: #423950;
-  --accent: #d6b8ff;
+  --line: #405164;
+  --accent: #f1be96;
   color: var(--ink);
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
   background: var(--paper);
 }
 .album-hero {
@@ -14,21 +15,21 @@
   gap: 2rem;
   padding-block: clamp(3rem, 7vw, 6rem);
 }
-.album-hero h1 { font-size: clamp(3.35rem, 7.5vw, 7.75rem); }
+.album-hero h1 { font-size: clamp(2.7rem, 6vw, 6.25rem); line-height: 1.18; }
 .year-art {
   display: grid;
   place-content: center;
   aspect-ratio: 1.15;
   overflow: hidden;
   border-radius: 1.25rem;
-  background: repeating-linear-gradient(135deg, transparent 0 16px, #f0d4fb2e 16px 17px), radial-gradient(ellipse at 25% 20%, #8a539c, #28183d 70%);
+  background: repeating-linear-gradient(135deg, transparent 0 16px, #f0d4fb2e 16px 17px), radial-gradient(ellipse at 25% 20%, #527394, #1b2d44 70%);
   font-size: clamp(4rem, 14vw, 12rem);
   font-weight: 800;
   letter-spacing: -.12em;
   line-height: .71;
-  color: #f7d9ff;
+  color: #fae0c6;
 }
-.year-art span { text-shadow: .035em .035em #814d9e, .07em .07em #4d2867; transform: skewY(-10deg) translateX(-.08em); }
+.year-art span { text-shadow: .035em .035em #946749, .07em .07em #503e3b; transform: skewY(-10deg) translateX(-.08em); }
 .year-art span + span { margin-left: .33em; }
 .filters { display: flex; gap: .6rem; margin-bottom: 1.5rem; }
 .filters[hidden] { display: none; }
@@ -37,6 +38,7 @@
   border-radius: 2rem;
   background: transparent;
   color: var(--ink);
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
   padding: .55rem 1rem;
   cursor: pointer;
 }

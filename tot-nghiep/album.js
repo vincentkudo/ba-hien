@@ -61,7 +61,7 @@ function render(filter) {
   const visible = filter === 'all' ? items : items.filter((item) => item.type === filter);
   gallery.replaceChildren(...visible.map(createTile));
   empty.hidden = visible.length > 0;
-  empty.textContent = filter === 'all' ? 'Album chưa có ảnh hoặc video.' : 'Chưa có nội dung trong mục này.';
+  empty.textContent = filter === 'all' ? 'Graduation photos and videos will appear here.' : 'No media in this category yet.';
 }
 
 filters.hidden = items.length === 0;
