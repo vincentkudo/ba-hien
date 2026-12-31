@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="./portfolio.css">
 <script src="./graduation-api.js" defer></script>
 <script src="./profile-photos.js" defer></script>
+<script src="./components/work-card.js" type="module"></script>
 </head>
 <body class="portfolio">
 <a class="skip" href="#main">Skip to content</a>
@@ -30,7 +31,7 @@
       <p class="eyebrow role">Software Engineer · Ho Chi Minh City</p>
       <h1 id="intro-title">Đặng Bá Hiền</h1>
       <div class="intro-lede">
-        <p>I develop backend services and web applications for distribution teams. At GESO, I build Spring Boot APIs and React screens for managing orders, deliveries, returns, and operational reports.</p>
+        <p>I develop backend services and web applications for distribution teams. At GESO, I build ASP.NET Core APIs and React screens for managing orders, deliveries, returns, and operational reports.</p>
         <p>My personal projects include CinemaStar, where I built the booking and payment backend, and CampusSocial, where I developed real-time messaging and video calls.</p>
       </div>
       <div class="actions">
@@ -146,32 +147,54 @@
         </ul>
       </div>
       <div class="case-intro">
-        <p>I develop and maintain software that distribution teams use to manage orders. My work connects Spring Boot APIs and SQL to the React and Next.js screens that teams use from order entry to returns.</p>
+        <p>I develop and maintain software that distribution teams use to manage orders. My work connects ASP.NET Core APIs and SQL to the React and Next.js screens that teams use from order entry to returns.</p>
         <p>I also work on the reporting side, processing KPI data and building Excel exports so teams can review their operations outside the ERP/DMS.</p>
       </div>
-      <dl class="work-contributions">
-        <div class="order-feature">
-          <dt>Order lifecycle <span class="technology">Spring Boot · SQL</span></dt>
+      <div class="work-contributions">
+        <dl class="work-feature">
+          <dt>Order lifecycle <span class="technology">ASP.NET Core · SQL</span></dt>
           <dd>
-            <p>I built and maintained Spring Boot APIs for creating orders, confirming them, recording delivery, and handling returns. I worked with SQL to support those operations and keep their data available to the screens that teams use to manage orders.</p>
+            <p>I built and maintained APIs for creating orders, confirming them, recording delivery, and handling returns. I worked with SQL to support those operations and keep their data available to the screens that teams use to manage orders.</p>
             <ol class="workflow" aria-label="Order lifecycle steps" role="list">
               <li>Create</li><li>Confirm</li><li>Deliver</li><li>Return</li>
             </ol>
           </dd>
+        </dl>
+        <div class="work-card-grid">
+          <work-card color="#f5e8d4">
+            <h4 slot="title">Promotional inventory</h4>
+            <p>I implemented <strong>stock rules for promotional gifts</strong>. This brings gift inventory into the order workflow alongside the products being sold, so the system can apply inventory rules to both during order processing.</p>
+          </work-card>
+          <work-card color="#e2ebe7">
+            <h4 slot="title">ERP and DMS screens</h4>
+            <p>I developed screens in <strong>React and Next.js</strong> and connected them to the order APIs. This involved translating the backend workflow into the fields, order details, and actions that distribution teams work with in the application.</p>
+          </work-card>
+          <work-card color="#eeebf6">
+            <h4 slot="title">KPI reporting</h4>
+            <p>I processed data used in KPI reports and built the <strong>Excel export workflows</strong>. The exports give teams a way to review figures in a spreadsheet and use them in their day-to-day reporting outside the ERP/DMS interface.</p>
+          </work-card>
         </div>
-        <div class="stock-detail">
-          <dt>Promotional inventory</dt>
-          <dd>I implemented <strong>stock rules for promotional gifts</strong>. This brings gift inventory into the order workflow alongside the products being sold, so the system can apply inventory rules to both during order processing.</dd>
-        </div>
-        <div class="screens-detail">
-          <dt>ERP and DMS screens</dt>
-          <dd>I developed screens in <strong>React and Next.js</strong> and connected them to the order APIs. This involved translating the backend workflow into the fields, order details, and actions that distribution teams work with in the application.</dd>
-        </div>
-        <div class="reporting-detail">
-          <dt>KPI reporting</dt>
-          <dd>I processed data used in KPI reports and built the <strong>Excel export workflows</strong>. The exports give teams a way to review figures in a spreadsheet and use them in their day-to-day reporting outside the ERP/DMS interface.</dd>
-        </div>
-      </dl>
+      </div>
+    </article>
+    <article class="case-study dms-workflows" id="dms-workflows" aria-labelledby="dms-workflows-title">
+      <h3 id="dms-workflows-title">DMS workflows</h3>
+      <div class="work-card-grid">
+        <work-card color="#f1e7d6">
+          <h4 slot="title">Loyalty promotions</h4>
+          <span slot="context">Rohto</span>
+          <p>I added support for assigning promotions to multiple business units and blocked reversals once a promotion had been applied to an active sales order.</p>
+        </work-card>
+        <work-card color="#e1ecee">
+          <h4 slot="title">Sales routes</h4>
+          <span slot="context">Rohto</span>
+          <p>I improved route imports by preserving non-visit entries and rejecting duplicate customer assignments within the same route. I also added per-employee results to route KPI reports.</p>
+        </work-card>
+        <work-card color="#e8e6f2">
+          <h4 slot="title">Split sales returns</h4>
+          <span slot="context">VitaDairy</span>
+          <p>I split returns into a document for sold items and one for each returned gift order. The system approves them together in a single transaction.</p>
+        </work-card>
+      </div>
     </article>
   </section>
 
