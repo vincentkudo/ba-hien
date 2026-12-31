@@ -70,11 +70,23 @@
       </div>
       <div class="case-details">
         <h4>Architecture and booking flow</h4>
-        <dl class="tech-grid">
-          <div><dt>Split the booking backend into services</dt><dd>I organized movies, showtimes, seating, bookings, and payments into separate Spring Boot services. Envoy routes requests from the React app, and the services use gRPC to look up information across those boundaries.</dd></div>
-          <div><dt>Keep seats reserved during checkout</dt><dd>I used temporary Redis locks to prevent two customers from checking out with the same seat. Each lock expires so an abandoned checkout releases the seat for someone else.</dd></div>
-          <div><dt>Publish booking updates reliably</dt><dd>I used a transactional outbox to save state changes and their outgoing events together before publishing to Kafka. The consumers can receive an event again after a retry without confirming the same booking twice.</dd></div>
-          <div><dt>Reconcile payments and issue tickets</dt><dd>I added a reconciliation path for delayed or missing VNPAY callbacks. Once the system confirms payment, it completes the booking and issues a QR ticket the cinema can scan.</dd></div>
+        <dl class="project-contributions">
+          <div>
+            <dt>Booking microservices <span class="technology">Spring Boot · Envoy · gRPC</span></dt>
+            <dd>I organized movies, showtimes, seating, bookings, and payments into separate services. Envoy routes requests from the React app, and the services use gRPC to look up information across those boundaries.</dd>
+          </div>
+          <div>
+            <dt>Seat reservations <span class="technology">Redis</span></dt>
+            <dd>I used temporary Redis locks to prevent two customers from checking out with the same seat. Each lock expires so an abandoned checkout releases the seat for someone else.</dd>
+          </div>
+          <div>
+            <dt>Reliable booking events <span class="technology">Kafka · Transactional Outbox</span></dt>
+            <dd>I used a transactional outbox to save state changes and their outgoing events together before publishing to Kafka. The consumers can receive an event again after a retry without confirming the same booking twice.</dd>
+          </div>
+          <div>
+            <dt>Payment to QR ticket <span class="technology">VNPAY</span></dt>
+            <dd>I added a reconciliation path for delayed or missing VNPAY callbacks. Once the system confirms payment, it completes the booking and issues a QR ticket the cinema can scan.</dd>
+          </div>
         </dl>
       </div>
     </article>
@@ -85,6 +97,7 @@
           <h3 id="campussocial-title">CampusSocial</h3>
           <p>CampusSocial brings a student feed, private chats, and group conversations into one place. I built the messaging and video calling flows across the React client and Express backend, so students can find a classmate, pick up a conversation, and start a call from the same thread.</p>
           <div class="actions">
+            <a class="button" href="https://ccnpmm-project-fe.vercel.app/">Open CampusSocial <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="https://github.com/vincentkudo/CampusSocial_BE">Backend source <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="https://github.com/vincentkudo/CampusSocial_FE">Frontend source <span aria-hidden="true">↗</span></a>
           </div>
@@ -100,11 +113,23 @@
       </div>
       <div class="case-details">
         <h4>Messaging, calls, and discovery</h4>
-        <dl class="tech-grid">
-          <div><dt>Build conversations and message history</dt><dd>I built Express APIs backed by MongoDB for direct messages and group threads. The APIs track read state and deliver history in pages. Students can also send images as part of a message.</dd></div>
-          <div><dt>Deliver messages and connect calls</dt><dd>I used Socket.IO rooms to deliver messages to conversation members and pass the signals that set up a call. WebRTC carries the audio and video streams between browsers.</dd></div>
-          <div><dt>Bring calling into the chat interface</dt><dd>I connected the React conversation view to the messaging and calling flows. A student can open an existing thread, read earlier messages, and start a video call from the same screen.</dd></div>
-          <div><dt>Make classmates easier to find</dt><dd>Elasticsearch indexes student profiles so people can find one another by name, student ID, or email. That gives users several ways to find a classmate before sending a friend request or starting a conversation.</dd></div>
+        <dl class="project-contributions">
+          <div>
+            <dt>Conversation history <span class="technology">Express · MongoDB</span></dt>
+            <dd>I built APIs for direct messages and group threads. They track read state, deliver history in pages, and support image attachments, so students can pick up an existing conversation and see what they missed.</dd>
+          </div>
+          <div>
+            <dt>Live messaging and calls <span class="technology">Socket.IO · WebRTC</span></dt>
+            <dd>I used Socket.IO rooms to deliver messages to conversation members and pass the signals that set up a call. WebRTC carries the audio and video streams between browsers.</dd>
+          </div>
+          <div>
+            <dt>In-chat calling controls <span class="technology">React</span></dt>
+            <dd>I connected the React conversation view to the messaging and calling flows. A student can open an existing thread, read earlier messages, and start a video call from the same screen.</dd>
+          </div>
+          <div>
+            <dt>Classmate discovery <span class="technology">Elasticsearch</span></dt>
+            <dd>Elasticsearch indexes student profiles so people can find one another by name, student ID, or email. That gives users several ways to find a classmate before sending a friend request or starting a conversation.</dd>
+          </div>
         </dl>
       </div>
     </article>
@@ -116,19 +141,36 @@
       <div class="case-intro">
         <h3 id="erp-dms-title">GESO</h3>
         <p class="eyebrow">ERP / DMS · Distribution operations</p>
-        <ol class="workflow" aria-label="Order lifecycle">
-          <li>Create</li><li>Confirm</li><li>Deliver</li><li>Return</li>
-        </ol>
+        <ul class="client-list" aria-label="Distribution clients" role="list">
+          <li>NutiFood</li><li>VitaDairy</li><li>Rohto</li>
+        </ul>
       </div>
       <div class="case-intro">
-        <p>I develop and maintain ERP and distribution management software at GESO for clients including NutiFood, VitaDairy, and Rohto. I work across the order lifecycle, from the moment a team enters a new order through confirmation, delivery, and any returns.</p>
-        <p>My work spans Spring Boot APIs, SQL, and the React and Next.js screens that consume those APIs. I also work on the reporting side, processing KPI data and building Excel exports so distribution teams can review their operations.</p>
+        <p>I develop and maintain software that distribution teams use to manage orders. My work connects Spring Boot APIs and SQL to the React and Next.js screens that teams use from order entry to returns.</p>
+        <p>I also work on the reporting side, processing KPI data and building Excel exports so teams can review their operations outside the ERP/DMS.</p>
       </div>
-      <dl class="tech-grid">
-        <div><dt>Order creation through returns</dt><dd>I built and maintained Spring Boot APIs for creating orders, confirming them, recording delivery, and handling returns. I worked with SQL to support those operations and keep their data available to the screens that teams use to manage orders.</dd></div>
-        <div><dt>Inventory rules for promotional gifts</dt><dd>I implemented stock rules for gifts included in promotions. This brings gift inventory into the order workflow alongside the products being sold, so the system can apply inventory rules to both as part of processing an order.</dd></div>
-        <div><dt>Day-to-day ERP and DMS screens</dt><dd>I developed screens in React and Next.js and connected them to the order APIs. This involved translating the backend workflow into the fields, order details, and actions that distribution teams work with in the application.</dd></div>
-        <div><dt>Operational KPIs and Excel exports</dt><dd>I processed data used in KPI reports and built the Excel export workflows. The exports give teams a way to review figures in a spreadsheet and use them in their day-to-day reporting outside the ERP/DMS interface.</dd></div>
+      <dl class="work-contributions">
+        <div class="order-feature">
+          <dt>Order lifecycle <span class="technology">Spring Boot · SQL</span></dt>
+          <dd>
+            <p>I built and maintained Spring Boot APIs for creating orders, confirming them, recording delivery, and handling returns. I worked with SQL to support those operations and keep their data available to the screens that teams use to manage orders.</p>
+            <ol class="workflow" aria-label="Order lifecycle steps" role="list">
+              <li>Create</li><li>Confirm</li><li>Deliver</li><li>Return</li>
+            </ol>
+          </dd>
+        </div>
+        <div class="stock-detail">
+          <dt>Promotional inventory</dt>
+          <dd>I implemented <strong>stock rules for promotional gifts</strong>. This brings gift inventory into the order workflow alongside the products being sold, so the system can apply inventory rules to both during order processing.</dd>
+        </div>
+        <div class="screens-detail">
+          <dt>ERP and DMS screens</dt>
+          <dd>I developed screens in <strong>React and Next.js</strong> and connected them to the order APIs. This involved translating the backend workflow into the fields, order details, and actions that distribution teams work with in the application.</dd>
+        </div>
+        <div class="reporting-detail">
+          <dt>KPI reporting</dt>
+          <dd>I processed data used in KPI reports and built the <strong>Excel export workflows</strong>. The exports give teams a way to review figures in a spreadsheet and use them in their day-to-day reporting outside the ERP/DMS interface.</dd>
+        </div>
       </dl>
     </article>
   </section>
