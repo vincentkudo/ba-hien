@@ -4,7 +4,7 @@
 .editor-heading p { max-width: 34rem; color: var(--muted); font-size: clamp(1.02rem, 2vw, 1.15rem); margin: 0; }
 .invitation-editor {
   display: grid;
-  grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr);
+  grid-template-columns: minmax(0, .58fr) minmax(0, 1.42fr);
   align-items: start;
   gap: clamp(1rem, 3vw, 2rem);
 }
@@ -45,8 +45,8 @@
   background: radial-gradient(ellipse at 72% 20%, #324c68, transparent 70%), #142235;
 }
 .editor-preview .invitation-render { box-shadow: 0 .5rem 0 #0e1623, 0 1rem 2.1rem #060b16a1; }
-.invitation-render { container-type: inline-size; width: 100%; max-width: 680px; }
-.invitation-render.export-copy { position: fixed; left: -10000px; top: 0; width: 680px; }
+.invitation-render { container-type: inline-size; width: 100%; max-width: 720px; }
+.invitation-render.export-copy { position: fixed; left: -10000px; top: 0; width: 720px; }
 .personal-card {
   position: relative;
   padding: 5.3cqw 5.6cqw;
@@ -80,7 +80,8 @@
 .personal-details { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center; gap: 3.5cqw; }
 .invite-portrait { display: block; width: 100%; height: auto; border: .5cqw solid white; border-radius: .75cqw; filter: brightness(1.12) saturate(.94); }
 .event-time, .event-contact { font-size: .84em; font-weight: 650; margin-bottom: 1.35cqw; }
-.event-place { font-size: .76em; line-height: 1.38; margin-bottom: 1.45cqw; }
+.event-place { display: grid; gap: .25em; font-size: .76em; line-height: 1.38; text-wrap: balance; margin-bottom: 1.45cqw; }
+.keep-together { white-space: nowrap; }
 .invitation-qr { display: block; width: 16cqw; height: auto; margin: 0 auto 1.15cqw; }
 .event-contact { margin-bottom: 0; }
 @media (max-width: 760px) {

@@ -20,6 +20,7 @@ async function graduationMediaPage(collection, offset = 0, { type = 'all', query
       ...item,
       src: new URL(item.src, url.origin).href,
       poster: item.poster ? new URL(item.poster, url.origin).href : undefined,
+      preview: item.preview ? new URL(item.preview, url.origin).href : undefined,
       remote: true,
     })),
   };

@@ -28,6 +28,13 @@ chosenFiles.addEventListener('change', () => {
 
 contributorField.addEventListener('input', () => contributorField.setCustomValidity(''));
 
+function mediaKind(file) {
+  if (/\.(jpe?g|png|webp|gif|avif|heic|heif|tiff?)$/i.test(file.name)) return 'image';
+  if (/\.(mp3|m4a|wav|flac|ogg|oga|opus|aac)$/i.test(file.name)) return 'audio';
+  if (/\.(mp4|mov|webm|m4v|mkv|avi|mpe?g|3gp|m2?ts|ts)$/i.test(file.name)) return 'video';
+  return null;
+}
+
 function sendFile(entry, code, title, contributor) {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
@@ -80,8 +87,13 @@ contributionForm.addEventListener('submit', async (event) => {
   const title = contributionForm.elements.caption.value.trim();
   try {
     for (const entry of pending) {
-      const isVideo = /\.(mp4|mov|webm)$/i.test(entry.file.name);
-      const limit = isVideo ? uploadLimits.videoLimit : uploadLimits.imageLimit;
+      const kind = mediaKind(entry.file);
+      if (!kind) {
+        entry.state.textContent = 'File format not supported';
+        failures++;
+        continue;
+      }
+      const limit = { image: uploadLimits.imageLimit, video: uploadLimits.videoLimit, audio: uploadLimits.audioLimit }[kind];
       if (entry.file.size > limit) {
         entry.state.textContent = 'File exceeds the size limit';
         failures++;
@@ -89,8 +101,8 @@ contributionForm.addEventListener('submit', async (event) => {
       }
       try {
         entry.state.textContent = 'Starting upload';
-        if (isVideo || entry.file.size >= uploadLimits.partSize) {
-          entry.state.textContent = await sendChunkedFile(entry, code, title, isVideo ? 'video' : 'image', contributor);
+        if (kind !== 'image' || entry.file.size >= uploadLimits.partSize) {
+          entry.state.textContent = await sendChunkedFile(entry, code, title, kind, contributor);
         } else {
           await sendFile(entry, code, title, contributor);
           entry.state.textContent = 'Ready for review';
@@ -121,8 +133,9 @@ async function enableContributions() {
     if (!response.ok) throw new Error('Upload server unavailable');
     uploadLimits = await response.json();
     const mib = 1024 ** 2;
-    document.querySelector('#upload-limits').textContent =
-      `JPEG, PNG or WebP up to ${uploadLimits.imageLimit / mib} MB · MP4, MOV or WebM up to ${uploadLimits.videoLimit / mib} MB`;
+    const limits = document.querySelector('#upload-limits');
+    limits.textContent = `Per file: photos ${uploadLimits.imageLimit / mib} MB · video ${uploadLimits.videoLimit / mib} MB · audio ${uploadLimits.audioLimit / mib} MB`;
+    limits.hidden = false;
     uploadStatus.textContent = '';
   } catch {
     uploadLimits = undefined;

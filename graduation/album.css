@@ -135,6 +135,17 @@
 #viewer form { display: flex; justify-content: end; margin-bottom: .75rem; }
 #media :is(img, video, iframe) { display: block; width: 100%; max-height: 67dvh; object-fit: contain; border: 0; }
 #media iframe { aspect-ratio: 16 / 9; }
+#media audio { display: block; width: 100%; }
+.audio-thumbnail {
+  background: radial-gradient(ellipse at 70% 20%, #405778, transparent 70%), #1b2f46;
+}
+.audio-thumbnail::before {
+  position: absolute;
+  inset: 20% 10%;
+  background: repeating-linear-gradient(90deg, #e4bd99a8 0 2px, transparent 2px 9px);
+  clip-path: polygon(0 46%, 12% 37%, 23% 47%, 34% 15%, 43% 34%, 53% 3%, 63% 29%, 73% 18%, 88% 39%, 100% 48%, 100% 52%, 88% 61%, 73% 82%, 63% 71%, 53% 97%, 43% 66%, 34% 85%, 23% 53%, 12% 63%, 0 54%);
+  content: "";
+}
 #caption { margin: .85rem 0 0; }
 .album .footer { justify-content: flex-end; }
 @media (max-width: 760px) {
