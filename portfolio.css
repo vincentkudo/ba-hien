@@ -67,34 +67,43 @@
   background: radial-gradient(ellipse at 52% 65%, #dfdbcfcf, transparent 72%);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  perspective: 750px;
+}
+.portrait-deck {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(var(--photo-tilt-x, 0deg)) rotateY(var(--photo-tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 150ms ease-out;
+  pointer-events: none;
 }
 .portrait-stack img {
   position: absolute;
   width: 66%;
   height: auto;
-  border: .35rem solid #fffaf2;
+  border: .42rem solid #fffaf2;
   border-radius: .9rem;
-  box-shadow: 0 1rem 2.25rem #33261f39, 0 .3rem .6rem #372a222e;
+  box-shadow: 0 .22rem 0 #c5bbaa, 0 1.2rem 2.35rem #33261f43, 0 .3rem .6rem #372a2233;
   pointer-events: none;
-  transition: transform 220ms ease;
+  transition: transform 360ms cubic-bezier(.2, .75, .25, 1);
 }
 .portrait-stack img:first-child {
   z-index: 2;
   inset: 7% auto auto 6%;
-  transform: rotate(-5deg);
+  transform: translate3d(0, 0, 36px) rotateY(-8deg) rotateZ(-7deg);
 }
 .portrait-stack img:nth-child(2) {
   z-index: 1;
   inset: 12% 6% auto auto;
-  transform: rotate(9deg) scale(.94);
+  transform: translate3d(.7rem, .2rem, -13px) rotateY(9deg) rotateZ(12deg) scale(.94);
 }
 .portrait-stack[data-active="1"] img:first-child {
   z-index: 1;
-  transform: rotate(-9deg) scale(.94);
+  transform: translate3d(-.65rem, .35rem, -13px) rotateY(-9deg) rotateZ(-12deg) scale(.94);
 }
 .portrait-stack[data-active="1"] img:nth-child(2) {
   z-index: 2;
-  transform: rotate(5deg) translateY(-5%);
+  transform: translate3d(0, -.45rem, 36px) rotateY(8deg) rotateZ(7deg);
 }
 .portrait-caption {
   display: flex;
@@ -123,7 +132,7 @@
   white-space: nowrap;
 }
 @media (prefers-reduced-motion: reduce) {
-  .portrait-stack img { transition: none; }
+  .portrait-deck, .portrait-stack img { transition: none; }
 }
 .work { padding-block: 1.75rem clamp(2rem, 5vw, 4rem); border-top: 1px solid var(--line); }
 .case-study { overflow: hidden; border: 1px solid var(--line); border-radius: 1.2rem; background: #fffdf9; }
