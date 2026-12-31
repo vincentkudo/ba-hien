@@ -1,21 +1,43 @@
+import { matchesMedia } from './media-search.js';
+
 const gallery = document.querySelector('#gallery');
 const empty = document.querySelector('#empty');
 const filters = document.querySelector('.filters');
+const searchInput = document.querySelector('#album-search');
 const viewer = document.querySelector('#viewer');
 const media = document.querySelector('#media');
 const caption = document.querySelector('#caption');
+const contributor = document.querySelector('#media-contributor');
 const download = document.querySelector('#media-download');
-const loadMore = document.querySelector('.gallery-more');
-const status = document.querySelector('.gallery-status');
+const pagination = document.querySelector('.gallery-pagination');
+const pageNumber = document.querySelector('#gallery-page');
+const previous = pagination.querySelector('[data-page="previous"]');
+const next = pagination.querySelector('[data-page="next"]');
+const status = document.querySelector('#memories .gallery-status');
+const pageSize = 12;
+const curated = graduationMedia.filter((item) => ['image', 'video'].includes(item.type) && item.src && item.title);
+const samples = curated.filter((item) => item.sample);
+const published = curated.filter((item) => !item.sample);
+let publishedSeen = published.length > 0;
 let activeFilter = 'all';
-let nextOffset = 0;
-const items = graduationMedia.filter((item) => ['image', 'video'].includes(item.type) && item.src && item.title);
+let pageIndex = 0;
+let requestId = 0;
+let searchTimer;
 
 function createImage(src, alt) {
   const image = document.createElement('img');
   image.src = src;
   image.alt = alt;
+  image.decoding = 'async';
   return image;
+}
+
+function setDownload(link, item) {
+  const url = new URL(item.src, document.baseURI);
+  if (item.remote) url.searchParams.set('download', '1');
+  link.href = url.href;
+  link.download = item.filename || '';
+  link.setAttribute('aria-label', 'Download original: ' + item.title);
 }
 
 function openMedia(item) {
@@ -31,23 +53,20 @@ function openMedia(item) {
   }
 
   caption.textContent = item.title;
-  download.hidden = !item.remote;
-  if (item.remote) {
-    const url = new URL(item.src);
-    url.searchParams.set('download', '1');
-    download.href = url.href;
-  }
+  contributor.hidden = !item.contributor;
+  contributor.textContent = item.contributor ? 'Shared by ' + item.contributor : '';
+  setDownload(download, item);
   media.replaceChildren(element);
   viewer.showModal();
 }
 
 function createTile(item) {
-  const tile = document.createElement('button');
-  tile.type = 'button';
+  const tile = document.createElement('article');
   tile.className = 'tile';
-  const thumbnail = document.createElement('span');
+  const thumbnail = document.createElement('button');
   thumbnail.className = 'thumbnail';
-  thumbnail.setAttribute('aria-hidden', 'true');
+  thumbnail.type = 'button';
+  thumbnail.setAttribute('aria-label', (item.type === 'video' ? 'Play video: ' : 'View photo: ') + item.title);
   const preview = item.poster || (item.type === 'image' ? item.src : undefined);
   if (preview) {
     const image = createImage(preview, '');
@@ -57,26 +76,86 @@ function createTile(item) {
   if (item.type === 'video') {
     const play = document.createElement('span');
     play.className = 'play';
+    play.setAttribute('aria-hidden', 'true');
     play.textContent = '▶';
-    tile.setAttribute('aria-label', 'Play video: ' + item.title);
     thumbnail.append(play);
   }
-  const label = document.createElement('span');
+  thumbnail.addEventListener('click', () => openMedia(item));
+
+  const footer = document.createElement('div');
+  footer.className = 'tile-footer';
+  const summary = document.createElement('div');
+  const label = document.createElement('h3');
   label.className = 'tile-label';
   label.textContent = item.title;
-  tile.append(thumbnail, label);
-  tile.addEventListener('click', () => openMedia(item));
+  summary.append(label);
+  if (item.contributor) {
+    const attribution = document.createElement('p');
+    attribution.className = 'media-contributor';
+    attribution.textContent = 'Shared by ' + item.contributor;
+    summary.append(attribution);
+  }
+  const save = document.createElement('a');
+  save.className = 'tile-download';
+  save.textContent = 'Download ↓';
+  setDownload(save, item);
+  footer.append(summary, save);
+  tile.append(thumbnail, footer);
   return tile;
 }
 
-function render(filter) {
-  filters.hidden = items.length === 0;
-  const visible = filter === 'all' ? items : items.filter((item) => item.type === filter);
-  gallery.replaceChildren(...visible.map(createTile));
-  empty.hidden = visible.length > 0;
-  empty.textContent = filter === 'all'
-    ? 'Graduation photos and videos will appear here.'
-    : (nextOffset !== null && graduationApiUrl('media') ? 'Load more to see additional contributions.' : 'No media in this category yet.');
+function matches(item, query, type) {
+  return (type === 'all' || item.type === type) && matchesMedia([item.title, item.contributor].filter(Boolean).join(' '), query);
+}
+
+function render(items, index, hasNext, query) {
+  gallery.replaceChildren(...items.map(createTile));
+  empty.hidden = items.length > 0;
+  if (!items.length) empty.textContent = query ? 'No matches for that search.' : 'No matching files.';
+  filters.hidden = !publishedSeen && !samples.length;
+  pagination.hidden = index === 0 && !hasNext;
+  previous.disabled = index === 0;
+  next.disabled = !hasNext;
+  pageNumber.textContent = 'Page ' + (index + 1);
+  pageIndex = index;
+}
+
+async function showPage(index, scroll = false) {
+  const current = ++requestId;
+  const query = searchInput.value.trim();
+  const type = activeFilter;
+  const offset = index * pageSize;
+  const staticMatches = published.filter((item) => matches(item, query, type));
+  const staticPage = staticMatches.slice(offset, offset + pageSize);
+  const preview = samples.filter((item) => matches(item, query, type));
+  const connected = Boolean(graduationApiUrl('media'));
+  if (!connected) {
+    const local = publishedSeen ? staticMatches : preview;
+    render(local.slice(offset, offset + pageSize), index, local.length > offset + pageSize, query);
+    return;
+  }
+
+  previous.disabled = true;
+  next.disabled = true;
+  status.textContent = 'Loading album…';
+  try {
+    const remoteOffset = Math.max(0, offset - staticMatches.length);
+    const page = await graduationMediaPage('album', remoteOffset, { type, query });
+    if (current !== requestId) return;
+    if (page.items.length) publishedSeen = true;
+    const candidates = publishedSeen ? [...staticPage, ...page.items] : preview;
+    const hasNext = publishedSeen
+      ? staticMatches.length > offset + pageSize || candidates.length > pageSize || page.nextOffset !== null
+      : preview.length > offset + pageSize;
+    render(candidates.slice(0, pageSize), index, hasNext, query);
+    status.textContent = '';
+    if (scroll) document.querySelector('#memories').scrollIntoView({ block: 'start', behavior: 'instant' });
+  } catch {
+    if (current !== requestId) return;
+    if (!publishedSeen) render(preview, 0, false, query);
+    else previous.disabled = pageIndex === 0;
+    status.textContent = 'The latest contributions could not be loaded. Try again shortly.';
+  }
 }
 
 filters.addEventListener('click', (event) => {
@@ -86,29 +165,18 @@ filters.addEventListener('click', (event) => {
     option.setAttribute('aria-pressed', String(option === button));
   }
   activeFilter = button.dataset.filter;
-  render(activeFilter);
+  clearTimeout(searchTimer);
+  showPage(0);
 });
+searchInput.addEventListener('input', () => {
+  requestId++;
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => showPage(0), 220);
+});
+previous.addEventListener('click', () => showPage(pageIndex - 1, true));
+next.addEventListener('click', () => showPage(pageIndex + 1, true));
 viewer.addEventListener('close', () => {
   if (!viewer.open) media.replaceChildren();
 });
-render('all');
-
-async function loadAlbumPage() {
-  if (nextOffset === null) return;
-  loadMore.disabled = true;
-  status.textContent = '';
-  try {
-    const page = await graduationMediaPage('album', nextOffset);
-    items.push(...page.items);
-    nextOffset = page.nextOffset;
-    render(activeFilter);
-    loadMore.hidden = nextOffset === null;
-  } catch {
-    status.textContent = 'The latest contributions could not be loaded. Try again shortly.';
-    loadMore.hidden = false;
-  } finally {
-    loadMore.disabled = false;
-  }
-}
-loadMore.addEventListener('click', loadAlbumPage);
-if (graduationApiUrl('media')) loadAlbumPage();
+render((publishedSeen ? published : samples).slice(0, pageSize), 0, published.length > pageSize, '');
+if (graduationApiUrl('media')) showPage(0);

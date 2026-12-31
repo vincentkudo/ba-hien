@@ -42,14 +42,14 @@ async function sessionRequest(path, code, options = {}) {
   return data;
 }
 
-async function fileSessionKey(file) {
+async function fileSessionKey(file, contributor) {
   let fingerprint = '';
   if (crypto.subtle) {
     const sample = new Blob([file.slice(0, 65536), file.slice(Math.max(0, file.size - 65536))]);
     const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', await sample.arrayBuffer()));
     fingerprint = [...hash].map((byte) => byte.toString(16).padStart(2, '0')).join('');
   }
-  return 'graduation-upload:' + JSON.stringify([graduationBackendOrigin, file.name, file.size, file.lastModified, fingerprint]);
+  return 'graduation-upload:' + JSON.stringify([graduationBackendOrigin, file.name, file.size, file.lastModified, fingerprint, contributor]);
 }
 
 function readFileSession(key) {
@@ -103,9 +103,9 @@ async function watchSubmission(sessionId, code, state) {
   }
 }
 
-async function sendChunkedFile(entry, code, title, type) {
+async function sendChunkedFile(entry, code, title, type, contributor) {
   const { file, state } = entry;
-  const key = await fileSessionKey(file);
+  const key = await fileSessionKey(file, contributor);
   const sessionId = readFileSession(key);
   const retryMessage = () => { state.textContent = 'Connection interrupted · retrying'; };
   let session;
@@ -123,7 +123,7 @@ async function sendChunkedFile(entry, code, title, type) {
   }
 
   if (!session) {
-    const headers = { 'Content-Type': 'application/json' };
+    const headers = { 'Content-Type': 'application/json', 'X-Contributor-Name': encodeURIComponent(contributor) };
     if (title) headers['X-Media-Title'] = encodeURIComponent(title);
     session = await sessionRequest('uploads/sessions', code, { method: 'POST', headers, body: JSON.stringify({ type, bytes: file.size }) });
     rememberFileSession(key, session.id);
