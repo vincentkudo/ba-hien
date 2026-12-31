@@ -35,13 +35,25 @@ function mediaKind(file) {
   return null;
 }
 
-function sendFile(entry, code, title, contributor) {
+async function requestUploadToken(code) {
+  const response = await fetch(graduationApiUrl('contribution-token'), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ code }),
+    signal: AbortSignal.timeout(8000),
+  });
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok || !body.accessToken) throw new Error(body.error || 'Could not sign in for upload.');
+  return body.accessToken;
+}
+
+function sendFile(entry, token, title, contributor) {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open('POST', graduationApiUrl('uploads'));
     xhr.timeout = 600_000;
     xhr.setRequestHeader('Content-Type', 'application/octet-stream');
-    xhr.setRequestHeader('X-Upload-Code', code);
+    xhr.setRequestHeader('Authorization', 'Bearer ' + token);
     xhr.setRequestHeader('X-Contributor-Name', encodeURIComponent(contributor));
     if (title) xhr.setRequestHeader('X-Media-Title', encodeURIComponent(title));
 
@@ -83,9 +95,11 @@ contributionForm.addEventListener('submit', async (event) => {
   chosenFiles.disabled = true;
   let failures = 0;
   let success = 0;
+  let signInError = '';
   const code = contributionForm.elements.code.value.trim();
   const title = contributionForm.elements.caption.value.trim();
   try {
+    const token = await requestUploadToken(code);
     for (const entry of pending) {
       const kind = mediaKind(entry.file);
       if (!kind) {
@@ -102,9 +116,9 @@ contributionForm.addEventListener('submit', async (event) => {
       try {
         entry.state.textContent = 'Starting upload';
         if (kind !== 'image' || entry.file.size >= uploadLimits.partSize) {
-          entry.state.textContent = await sendChunkedFile(entry, code, title, kind, contributor);
+          entry.state.textContent = await sendChunkedFile(entry, token, title, kind, contributor);
         } else {
-          await sendFile(entry, code, title, contributor);
+          await sendFile(entry, token, title, contributor);
           entry.state.textContent = 'Ready for review';
         }
         entry.sent = true;
@@ -114,11 +128,13 @@ contributionForm.addEventListener('submit', async (event) => {
         failures++;
       }
     }
+  } catch (error) {
+    signInError = error.message;
   } finally {
     submitFiles.disabled = false;
     chosenFiles.disabled = false;
-    uploadStatus.textContent = `${success} received.${failures ? ` ${failures} could not be uploaded.` : ''}`;
-    if (!failures) {
+    uploadStatus.textContent = signInError || `${success} received.${failures ? ` ${failures} could not be uploaded.` : ''}`;
+    if (!failures && !signInError) {
       chosenFiles.value = '';
       contributionForm.elements.code.value = '';
     }
