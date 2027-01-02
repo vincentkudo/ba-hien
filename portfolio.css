@@ -154,7 +154,7 @@
   white-space: nowrap;
 }
 
-.work, .experience, .education { margin-top: var(--section-gap); scroll-margin-top: 1rem; }
+.work, .experience, .education, .certifications { margin-top: var(--section-gap); scroll-margin-top: 1rem; }
 .work { margin-top: clamp(2.55rem, 4.5vw, 4.25rem); }
 .portfolio .section-title { font-size: clamp(2.3rem, 4.45vw, 4rem); }
 .projects-grid {
@@ -271,7 +271,7 @@
   letter-spacing: 0;
 }
 
-.erp, .education-panel {
+.erp, .education-panel, .certification-card {
   display: grid;
   align-items: center;
   gap: clamp(1.35rem, 3.5vw, 3.1rem);
@@ -374,7 +374,7 @@
   background: radial-gradient(ellipse at 95% 0%, var(--dark-highlight), transparent 80%), var(--dark-surface);
   color: var(--on-dark);
 }
-.education h3 { font-size: clamp(1.75rem, 3.8vw, 3.15rem); margin-bottom: .25em; }
+.education h3, .certification-card h3 { font-size: clamp(1.75rem, 3.8vw, 3.15rem); margin-bottom: .25em; }
 .school { margin-bottom: .7em; font-weight: 650; color: var(--gold); }
 .education-copy { margin-bottom: 1.1rem; color: #e2e8df; }
 .education .button { background: #e9e4d3; color: var(--ink); }
@@ -391,6 +391,15 @@
 .education-award dd { margin: .1em 0 0; font: 500 clamp(1.7rem, 3.2vw, 2.65rem)/1.2 var(--display); letter-spacing: -.045em; }
 .education-award > div:first-child dd { font-size: clamp(1.65rem, 3.2vw, 2.65rem); overflow-wrap: anywhere; }
 .education-award dd span { font-size: .55em; letter-spacing: 0; }
+.certification-card {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
+  background: #f5f3e9;
+}
+.certification-card p { margin: 0; color: var(--muted); }
+.certification-card .education-award > div {
+  background: #e5ece2;
+  box-shadow: none;
+}
 .portfolio .contact {
   display: flex;
   flex-wrap: wrap;
@@ -412,7 +421,7 @@
   .erp, .work-card-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
-  .intro, .projects-grid, .education-panel { grid-template-columns: minmax(0, 1fr); }
+  .intro, .projects-grid, .education-panel, .certification-card { grid-template-columns: minmax(0, 1fr); }
   .intro { margin-top: .7rem; }
   .portrait { width: min(100%, 29rem); justify-self: center; }
   .product-shot { transform: none; }
