@@ -67,24 +67,6 @@
   -webkit-tap-highlight-color: transparent;
   perspective: 800px;
 }
-.portrait-stack::after {
-  content: "↻";
-  position: absolute;
-  right: .85rem;
-  bottom: .65rem;
-  z-index: 3;
-  display: grid;
-  place-items: center;
-  width: 2.6rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #faf3e3;
-  color: #264239;
-  font-size: 1.55rem;
-  line-height: 1;
-  box-shadow: 0 .2rem .65rem #15261f47;
-}
-.portrait-stack:hover::after { background: #f2dcb9; }
 .portrait-deck {
   position: absolute;
   inset: 0;
