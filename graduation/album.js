@@ -2,6 +2,7 @@ import { matchesMedia } from './media-search.js';
 
 const gallery = document.querySelector('#gallery');
 const empty = document.querySelector('#empty');
+const emptyAlbumMessage = empty.textContent.trim();
 const filters = document.querySelector('.filters');
 const searchInput = document.querySelector('#album-search');
 const viewer = document.querySelector('#viewer');
@@ -133,7 +134,11 @@ function matches(item, query, type) {
 function render(items, index, hasNext, query) {
   gallery.replaceChildren(...items.map(createTile));
   empty.hidden = items.length > 0;
-  if (!items.length) empty.textContent = query ? 'No matches for that search.' : 'No matching files.';
+  if (!items.length) {
+    empty.textContent = query || activeFilter !== 'all'
+      ? 'No files match your search or filters.'
+      : emptyAlbumMessage;
+  }
   filters.hidden = !publishedSeen && !samples.length;
   pagination.hidden = index === 0 && !hasNext;
   previous.disabled = index === 0;
