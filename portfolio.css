@@ -37,12 +37,46 @@
 .intro-lede p { margin: 0; }
 .intro-lede p + p { margin-top: .75em; }
 .intro-links { display: inline-flex; align-items: center; gap: 1.3rem; }
+.intro .actions, .cv-download-menu { position: relative; }
 .intro .cv-download {
+  list-style: none;
   border: 1px solid var(--line);
   background: #edf0e8;
   color: var(--ink);
 }
 .intro .cv-download:hover { background: #e1e7dc; }
+.cv-download::-webkit-details-marker { display: none; }
+.cv-download-menu[open] .cv-download span { transform: rotate(180deg); }
+.cv-download-options {
+  position: absolute;
+  z-index: 3;
+  inset-inline-start: 0;
+  width: max-content;
+  min-width: 12rem;
+  margin: .35rem 0 0;
+  padding: .3rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: #fffcf5;
+  box-shadow: 0 .5rem 1.6rem #43331f22;
+  list-style: none;
+}
+.cv-download-options a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 44px;
+  padding: .45rem .65rem;
+  border-radius: .35rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.cv-download-options a:hover, .cv-download-options a:focus-visible { background: #edf0e8; }
+
+@media (max-width: 480px) {
+  .cv-download-menu { position: static; }
+}
 .portrait {
   width: 100%;
   isolation: isolate;

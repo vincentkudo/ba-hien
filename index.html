@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="./site.css">
-<link rel="stylesheet" href="./portfolio.css?v=6">
+<link rel="stylesheet" href="./portfolio.css?v=7">
 <script src="./graduation-api.js" defer></script>
 <script src="./profile-photos.js" defer></script>
 <script src="./components/work-card.js" type="module"></script>
@@ -37,7 +37,15 @@
       </div>
       <div class="actions">
         <a class="button" href="#work">View projects <span aria-hidden="true">↓</span></a>
-        <a class="button cv-download" href="./assets/Dang-Ba-Hien-CV.pdf" download="Dang-Ba-Hien-CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
+        <details class="cv-download-menu">
+          <summary class="button cv-download">Download CV <span aria-hidden="true">▾</span></summary>
+          <ul class="cv-download-options" aria-label="CV versions" role="list">
+            <li><a href="./assets/Dang-Ba-Hien-CV.pdf" download="Dang-Ba-Hien-CV-CSharp.pdf">C# / .NET <span aria-hidden="true">↓</span></a></li>
+            <li><a href="./assets/Dang-Ba-Hien-CV-Java.pdf" download="Dang-Ba-Hien-CV-Java.pdf">Java / Spring Boot <span aria-hidden="true">↓</span></a></li>
+            <li><a href="./assets/Dang-Ba-Hien-CV-Go.pdf" download="Dang-Ba-Hien-CV-Go.pdf">Go <span aria-hidden="true">↓</span></a></li>
+            <li><a href="./assets/Dang-Ba-Hien-CV-Nodejs.pdf" download="Dang-Ba-Hien-CV-Nodejs.pdf">Node.js / Express <span aria-hidden="true">↓</span></a></li>
+          </ul>
+        </details>
         <div class="intro-links">
           <a class="text-link" href="https://github.com/vincentkudo">GitHub <span aria-hidden="true">↗</span></a>
           <a class="text-link" href="https://www.linkedin.com/in/dang-ba-hien-11995939a">LinkedIn <span aria-hidden="true">↗</span></a>
