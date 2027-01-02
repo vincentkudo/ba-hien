@@ -36,6 +36,7 @@
 }
 .intro-lede p { margin: 0; }
 .intro-lede p + p { margin-top: .75em; }
+.intro-links { display: inline-flex; align-items: center; gap: 1.3rem; }
 .portrait {
   width: 100%;
   isolation: isolate;
@@ -114,6 +115,7 @@
 }
 
 .work, .experience, .education { margin-top: var(--section-gap); scroll-margin-top: 1rem; }
+.work { margin-top: clamp(2.55rem, 4.5vw, 4.25rem); }
 .portfolio .section-title { font-size: clamp(2.3rem, 4.45vw, 4rem); }
 .projects-grid {
   display: grid;
@@ -365,6 +367,23 @@
   .product-shot { transform: none; }
 }
 @media (max-width: 640px) {
+  .portfolio > .bar:first-of-type { position: relative; }
+  .portfolio > .bar nav {
+    width: 100%;
+    justify-content: space-between;
+    column-gap: .35rem;
+    font-size: .9rem;
+  }
+  .portfolio > .bar nav .nav-highlight {
+    position: absolute;
+    inset: .35rem 0 auto auto;
+    padding-inline: .65rem;
+  }
+  .portfolio > .bar nav a span[aria-hidden="true"],
+  .intro-links span[aria-hidden="true"] { display: none; }
+  .intro .actions { column-gap: .65rem; }
+  .intro .actions .button { padding-inline: .85rem; }
+  .intro-links { gap: .8rem; }
   .intro h1 { font-size: clamp(2.15rem, 8.45vw, 3.65rem); }
   .work-feature { grid-template-columns: minmax(0, 1fr); }
   .case-details summary { padding-inline: .7rem; }
