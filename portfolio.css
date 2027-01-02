@@ -18,7 +18,21 @@
   font-size: clamp(2.4rem, 5.65vw, 5.15rem);
   text-wrap: balance;
 }
-.role { margin: 0; }
+.intro-location { margin: 0; }
+.intro-role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .2rem .9rem;
+  margin: 0 0 .75rem;
+  font-size: clamp(1.13rem, 1.55vw, 1.35rem);
+  line-height: 1.35;
+}
+.intro-role span {
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 650;
+}
 .intro-lede {
   max-width: 34rem;
   color: var(--muted);
