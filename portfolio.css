@@ -37,6 +37,12 @@
 .intro-lede p { margin: 0; }
 .intro-lede p + p { margin-top: .75em; }
 .intro-links { display: inline-flex; align-items: center; gap: 1.3rem; }
+.intro .cv-download {
+  border: 1px solid var(--line);
+  background: #edf0e8;
+  color: var(--ink);
+}
+.intro .cv-download:hover { background: #e1e7dc; }
 .portrait {
   width: 100%;
   isolation: isolate;
@@ -172,6 +178,7 @@
 .project-copy h3 { font-size: clamp(2rem, 3.7vw, 3.4rem); margin-bottom: .28em; }
 .case-intro p:not(.eyebrow), .education-copy { max-width: 42rem; margin-bottom: 0; color: var(--muted); }
 .case-intro p + p:not(.eyebrow) { margin-top: .9em; }
+.project-copy .project-stack { margin: 0; color: var(--detail-accent); letter-spacing: 0; }
 .project-copy .actions { margin-top: 1.05rem; gap: .3rem 1.05rem; }
 .cinema .button { background: #233e4d; }
 .cinema .button:hover { background: #35576a; }
@@ -243,6 +250,16 @@
 }
 .erp h3 { margin-bottom: .12em; }
 .erp .eyebrow { margin-bottom: 0; }
+.employment-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .15rem .85rem;
+  margin: 0 0 .45rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+.employment-meta strong { color: var(--ink); }
 .client-list {
   display: flex;
   flex-wrap: wrap;
