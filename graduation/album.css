@@ -46,6 +46,13 @@
 .event-details > div { padding: .75rem 1rem; border-radius: .7rem; background: var(--surface); }
 .event-details dt { font-size: 1rem; font-weight: 650; color: var(--accent); }
 .event-details dd { margin: .18rem 0 0; line-height: 1.55; }
+.invitation-actions { column-gap: .85rem; }
+.invitation-actions .invitation-create {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink);
+}
+.invitation-actions .invitation-create:hover { background: var(--surface-tint); }
 .invitation-card {
   display: block;
   position: relative;

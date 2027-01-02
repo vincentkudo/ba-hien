@@ -10,10 +10,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../site.css?v=2">
-<link rel="stylesheet" href="../graduation/album.css">
+<link rel="stylesheet" href="../graduation/album.css?v=2">
 <script src="../graduation/album-data.js?v=2" defer></script>
 <script src="../graduation-api.js" defer></script>
-<script type="module" src="../graduation/album.js"></script>
+<script type="module" src="../graduation/album.js?v=2"></script>
 <script src="../graduation/chunk-upload.js" defer></script>
 <script src="../graduation/contributions.js" defer></script>
 </head>
@@ -58,9 +58,10 @@
           <dd>HCMUTE auditorium<br>1 Võ Văn Ngân, Thủ Đức, Ho Chi Minh City</dd>
         </div>
       </dl>
-      <div class="actions">
+      <div class="actions invitation-actions">
         <a class="button" href="../assets/graduation-invitation.png?v=2" download="dang-ba-hien-graduation-invitation.png">Download PNG <span aria-hidden="true">↓</span></a>
         <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=HCMUTE%2C%201%20Vo%20Van%20Ngan%2C%20Thu%20Duc">Directions <span aria-hidden="true">↗</span></a>
+        <a class="button invitation-create" href="../graduation/create-invitation">Create your invitation <span aria-hidden="true">↗</span></a>
       </div>
     </header>
     <a class="invitation-card" href="../graduation/create-invitation" aria-label="Create a personalized invitation">
@@ -101,7 +102,7 @@
       <button type="button" data-filter="video" aria-pressed="false">Videos</button>
       <button type="button" data-filter="audio" aria-pressed="false">Audio</button>
     </div>
-    <p class="empty" id="empty" hidden>No matching files.</p>
+    <p class="empty" id="empty" hidden>Photos and videos will appear here after the ceremony.</p>
     <div id="gallery" class="gallery"></div>
     <nav class="gallery-pagination" aria-label="Album pages" hidden>
       <button type="button" data-page="previous">← Previous</button>
